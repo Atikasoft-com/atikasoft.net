@@ -19,21 +19,22 @@ export function Header() {
           </span>
         </a>
 
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Main">
+        <nav className="hidden items-center gap-7 md:flex" aria-label="Main">
           {navLinks.map((l) => (
             <a
               key={l.href}
               href={l.href}
-              className="text-sm text-muted transition-colors hover:text-foreground"
+              className="group relative text-sm text-muted transition-colors hover:text-foreground"
             >
               {l.label}
+              <span className="brand-gradient absolute -bottom-1.5 left-0 h-0.5 w-full origin-left scale-x-0 rounded-full transition-transform duration-300 group-hover:scale-x-100" />
             </a>
           ))}
         </nav>
 
         <a
           href={`tel:${site.phoneIntl}`}
-          className="hidden rounded-full bg-foreground px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-purple md:inline-flex"
+          className="hidden rounded-full bg-foreground px-4 py-2 text-sm font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-purple hover:shadow-lg hover:shadow-brand-purple/25 md:inline-flex"
         >
           Call {site.phone}
         </a>
