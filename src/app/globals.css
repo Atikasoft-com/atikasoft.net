@@ -118,3 +118,101 @@ details.mobile-nav > summary::-webkit-details-marker {
     transition: none;
   }
 }
+
+/* ---------- Brand gradient utilities ---------- */
+/* Primary button: red → purple, shifts toward green on hover */
+.btn-gradient {
+  background-image: linear-gradient(90deg, var(--brand-red), var(--brand-purple), var(--brand-green));
+  background-size: 200% 100%;
+  background-position: 0% 0;
+  transition:
+    background-position 0.5s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.btn-gradient:hover {
+  background-position: 100% 0;
+}
+
+/* Soft tinted section background */
+.bg-tint {
+  background-image: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--brand-red) 6%, white),
+    color-mix(in srgb, var(--brand-purple) 7%, white) 50%,
+    color-mix(in srgb, var(--brand-green) 6%, white)
+  );
+}
+
+/* Deep brand gradient for dark surfaces (footer, CTA) */
+.bg-deep {
+  background-image:
+    radial-gradient(60% 80% at 0% 0%, color-mix(in srgb, var(--brand-red) 45%, transparent), transparent 70%),
+    radial-gradient(60% 80% at 100% 100%, color-mix(in srgb, var(--brand-green) 35%, transparent), transparent 70%),
+    linear-gradient(135deg, #1a0710, #1d0b3d 50%, #04210f);
+}
+
+/* ---------- Animated section backgrounds (components/section-bg.tsx) ---------- */
+@keyframes blob-a {
+  0% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(8%, 12%) scale(1.15); }
+  66% { transform: translate(-6%, 6%) scale(0.92); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+@keyframes blob-b {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-12%, -8%) scale(1.2); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+@keyframes grid-pan {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 56px 56px, 56px 56px; }
+}
+@keyframes shimmer-x {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100vw); }
+}
+@keyframes float-square {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-28px) rotate(18deg); }
+}
+@keyframes deep-shift {
+  0%, 100% { background-position: 0% 0%, 100% 100%, 0 0; }
+  50% { background-position: 30% 20%, 70% 80%, 0 0; }
+}
+
+.anim-blob {
+  position: absolute;
+  border-radius: 9999px;
+  will-change: transform;
+}
+.anim-blob-a { animation: blob-a 18s ease-in-out infinite; }
+.anim-blob-b { animation: blob-b 22s ease-in-out infinite; }
+
+.anim-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--brand-purple) 9%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--brand-purple) 9%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+  animation: grid-pan 6s linear infinite;
+  mask-image: radial-gradient(ellipse at center, black 35%, transparent 80%);
+}
+.anim-shimmer {
+  animation: shimmer-x 7s linear infinite;
+}
+.anim-square {
+  position: absolute;
+  border-radius: 22%;
+  animation: float-square ease-in-out infinite;
+  will-change: transform;
+}
+.bg-deep.anim-deep {
+  background-size: 140% 140%, 140% 140%, 100% 100%;
+  animation: deep-shift 16s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-blob-a, .anim-blob-b, .anim-grid, .anim-shimmer, .anim-square, .bg-deep.anim-deep {
+    animation: none;
+  }
+}

@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { Header } from "@/components/header";
+import { Topbar } from "@/components/topbar";
+import { Footer } from "@/components/footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -14,7 +17,10 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://atikasoft.net"),
-  title: "Atika Soft — Custom Web Applications & Mobile Apps",
+  title: {
+    default: "Atika Soft — Custom Web Applications & Mobile Apps",
+    template: "%s | Atika Soft",
+  },
   description:
     "Atika Soft is a software development company building custom web applications and mobile apps for growing businesses.",
   openGraph: {
@@ -38,7 +44,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
         </noscript>
       </head>
-      <body className="min-h-full flex flex-col font-sans">{children}</body>
+      <body className="min-h-full flex flex-col font-sans">
+        <Topbar />
+        <Header />
+        <main className="flex-1">{children}</main>
+        <Footer />
+      </body>
     </html>
   );
 }

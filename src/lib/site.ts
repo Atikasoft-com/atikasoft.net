@@ -8,11 +8,11 @@ export const site = {
 };
 
 export const navLinks = [
-  { href: "#services", label: "Services" },
-  { href: "#software", label: "Software" },
-  { href: "#technologies", label: "Technologies" },
-  { href: "#process", label: "Process" },
-  { href: "#contact", label: "Contact" },
+  { href: "/services", label: "Services" },
+  { href: "/software", label: "Software" },
+  { href: "/technologies", label: "Technologies" },
+  { href: "/process", label: "Process" },
+  { href: "/contact", label: "Contact" },
 ];
 
 /** Social profiles shown in the footer. */

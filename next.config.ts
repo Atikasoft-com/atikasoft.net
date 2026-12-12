@@ -5,6 +5,10 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,
+  images: {
+    // 90 is used by the hero slider for sharper full-width photos.
+    qualities: [75, 90],
+  },
   turbopack: {
     rules: {
       "*.css": {
