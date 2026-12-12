@@ -1,3 +1,4 @@
+import Image from "next/image";
 import {
   Braces,
   Cloud,
@@ -152,15 +153,42 @@ function Tech() {
   );
 }
 
-export function SectionBg({ variant = "blobs", strength = 1 }: { variant?: Variant | Variant[]; strength?: number }) {
+/** Brand logo: a large faint watermark plus a small glossy floating tile. */
+function LogoFloat({ tilePos }: { tilePos: { top: string; left: string } }) {
+  return (
+    <>
+      <div className="anim-logo-watermark absolute top-1/2 left-1/2 w-[18rem] sm:w-[30rem]">
+        <Image src="/images/logo-mark.png" alt="" width={600} height={473} sizes="480px" className="h-auto w-full" />
+      </div>
+      <div className="anim-logo-tile absolute hidden md:block" style={tilePos}>
+        <span className="glass-tile h-20 w-20 p-3" style={{ ["--c" as string]: "var(--brand-purple)" }}>
+          <Image src="/images/logo-mark.png" alt="" width={600} height={473} sizes="64px" className="h-auto w-full" />
+        </span>
+      </div>
+    </>
+  );
+}
+
+export function SectionBg({
+  variant = "blobs",
+  strength = 1,
+  logo = true,
+}: {
+  variant?: Variant | Variant[];
+  strength?: number;
+  logo?: boolean;
+}) {
   const v = new Set(Array.isArray(variant) ? variant : [variant]);
   const has = (k: Variant) => v.has(k) || v.has("all");
+  // Keep the logo tile clear of the tech icons when both are shown.
+  const tilePos = v.has("tech") ? { top: "60%", left: "86%" } : { top: "16%", left: "88%" };
   return (
     <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden>
       {has("blobs") && <Blobs strength={strength} />}
       {has("grid") && <Grid />}
       {has("squares") && <Squares />}
       {v.has("tech") && <Tech />}
+      {logo && <LogoFloat tilePos={tilePos} />}
     </div>
   );
 }
