@@ -18,9 +18,9 @@ export default function TechnologiesPage() {
         title="Modern, proven tools"
         text="We choose reliable technologies that keep your product fast, secure and easy to maintain for years."
       />
-      <section className="py-24 relative isolate overflow-hidden">
-        <SectionBg variant="squares" />
-        <div className="mx-auto max-w-6xl px-6">
+      <section className="bg-colorful relative isolate overflow-hidden py-24">
+        <SectionBg variant={["blobs", "squares", "tech"]} strength={1.5} />
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <TechGroups />
         </div>
       </section>

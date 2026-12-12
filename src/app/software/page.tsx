@@ -18,9 +18,9 @@ export default function SoftwarePage() {
         title="Ready-made software for your business"
         text="Proven solutions you can start using quickly — and customize to fit exactly how your business works."
       />
-      <section className="py-24 relative isolate overflow-hidden">
-        <SectionBg variant="grid" />
-        <div className="mx-auto max-w-6xl px-6">
+      <section className="bg-colorful-alt relative isolate overflow-hidden py-24">
+        <SectionBg variant={["blobs", "grid", "tech"]} strength={1.5} />
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SoftwareGrid detailed />
         </div>
       </section>

@@ -1,8 +1,20 @@
+import {
+  Braces,
+  Cloud,
+  CodeXml,
+  Cpu,
+  Database,
+  Monitor,
+  Settings,
+  Smartphone,
+  type LucideIcon,
+} from "lucide-react";
+
 /**
- * Decorative animated backgrounds (pure CSS, no images).
+ * Decorative animated backgrounds (pure CSS/SVG, no images).
  * Place inside a section that has `relative isolate overflow-hidden`.
  */
-type Variant = "blobs" | "grid" | "squares" | "all";
+type Variant = "blobs" | "grid" | "squares" | "tech" | "all";
 
 const blobColor = (v: string, a: number) =>
   `radial-gradient(circle, color-mix(in srgb, var(${v}) ${a}%, transparent) 0%, transparent 68%)`;
@@ -49,13 +61,13 @@ function Squares() {
       {squares.map((s, i) => (
         <span
           key={i}
-          className="anim-square"
+          className="anim-square gloss-tile"
           style={{
             top: s.top,
             left: s.left,
             width: s.size,
             height: s.size,
-            background: `color-mix(in srgb, var(${s.color}) 35%, transparent)`,
+            ["--c" as string]: `var(${s.color})`,
             animationDuration: `${s.dur}s`,
             animationDelay: `${s.delay}s`,
           }}
@@ -65,12 +77,90 @@ function Squares() {
   );
 }
 
-export function SectionBg({ variant = "blobs", strength = 1 }: { variant?: Variant; strength?: number }) {
+// Icons kept near the left/right edges so they never sit behind the content.
+const icons: { Icon: LucideIcon; top: string; left: string; size: number; color: string; dur: number; delay: number; spin?: boolean }[] = [
+  { Icon: CodeXml, top: "10%", left: "3%", size: 44, color: "--brand-purple", dur: 9, delay: 0 },
+  { Icon: Settings, top: "58%", left: "6%", size: 52, color: "--brand-green", dur: 0, delay: 0, spin: true },
+  { Icon: Database, top: "84%", left: "2%", size: 34, color: "--brand-red", dur: 11, delay: -3 },
+  { Icon: Cloud, top: "12%", left: "90%", size: 48, color: "--brand-green", dur: 10, delay: -2 },
+  { Icon: Smartphone, top: "46%", left: "94%", size: 36, color: "--brand-red", dur: 8, delay: -5 },
+  { Icon: Braces, top: "78%", left: "88%", size: 42, color: "--brand-purple", dur: 12, delay: -1 },
+  { Icon: Cpu, top: "32%", left: "12%", size: 28, color: "--brand-red", dur: 10, delay: -6 },
+  { Icon: Monitor, top: "30%", left: "82%", size: 30, color: "--brand-purple", dur: 9, delay: -4 },
+];
+
+function Circuit({ className, color }: { className: string; color: string }) {
+  const stroke = `color-mix(in srgb, var(${color}) 28%, transparent)`;
+  const glow = `var(${color})`;
+  const paths = ["M0 40 H120 L160 80 H300", "M0 120 H80 L130 170 H240 L280 210 H300", "M40 0 V60 L90 110 V300"];
+  return (
+    <svg viewBox="0 0 300 300" className={`absolute h-72 w-72 ${className}`} fill="none">
+      {paths.map((d, i) => (
+        <g key={d}>
+          <path d={d} stroke={stroke} strokeWidth="1.5" />
+          <path d={d} stroke={glow} strokeWidth="2.5" strokeLinecap="round" className="anim-dash" style={{ animationDelay: `${-i * 1.3}s` }} />
+        </g>
+      ))}
+      {[
+        [300, 80],
+        [300, 210],
+        [90, 110],
+        [160, 80],
+      ].map(([cx, cy], i) => (
+        <circle key={i} cx={cx} cy={cy} r="4" fill={glow} className="anim-pulse-dot" style={{ animationDelay: `${-i * 0.6}s` }} />
+      ))}
+    </svg>
+  );
+}
+
+function Tech() {
+  return (
+    <>
+      {/* Orbit rings — echo the swoosh in the logo */}
+      <div className="anim-spin-slow absolute -top-40 -left-40 h-[26rem] w-[26rem] rounded-full border-2 border-dashed border-brand-purple/30">
+        <span className="gloss-sphere absolute top-1/2 -right-2.5 h-5 w-5" style={{ ["--c" as string]: "var(--brand-purple)" }} />
+      </div>
+      <div className="anim-spin-rev absolute -top-24 -left-24 h-[18rem] w-[18rem] rounded-full border border-brand-red/30">
+        <span className="gloss-sphere absolute -top-2 left-1/2 h-4 w-4" style={{ ["--c" as string]: "var(--brand-red)" }} />
+      </div>
+      <div className="anim-spin-rev absolute -right-48 -bottom-48 h-[30rem] w-[30rem] rounded-full border-2 border-dashed border-brand-green/35">
+        <span className="gloss-sphere absolute top-1/2 -left-3 h-6 w-6" style={{ ["--c" as string]: "var(--brand-green)" }} />
+      </div>
+
+      <Circuit className="top-0 right-0 -scale-x-100" color="--brand-purple" />
+      <Circuit className="bottom-0 left-0 -scale-y-100" color="--brand-red" />
+
+      {icons.map(({ Icon, top, left, size, color, dur, delay, spin }, i) => (
+        <span
+          key={i}
+          className="anim-float-icon absolute hidden md:block"
+          style={{ top, left, animationDuration: `${dur || 10}s`, animationDelay: `${delay}s` }}
+        >
+          <span
+            className="glass-tile"
+            style={{ ["--c" as string]: `var(${color})`, width: size * 1.55, height: size * 1.55 }}
+          >
+            <Icon
+              className={spin ? "anim-spin-slow" : undefined}
+              style={{ width: size * 0.62, height: size * 0.62 }}
+              strokeWidth={1.8}
+            />
+          </span>
+        </span>
+      ))}
+    </>
+  );
+}
+
+export function SectionBg({ variant = "blobs", strength = 1 }: { variant?: Variant | Variant[]; strength?: number }) {
+  const v = new Set(Array.isArray(variant) ? variant : [variant]);
+  const has = (k: Variant) => v.has(k) || v.has("all");
   return (
     <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden>
-      {(variant === "blobs" || variant === "all") && <Blobs strength={strength} />}
-      {(variant === "grid" || variant === "all") && <Grid />}
-      {(variant === "squares" || variant === "all") && <Squares />}
+      {has("blobs") && <Blobs strength={strength} />}
+      {has("grid") && <Grid />}
+      {has("squares") && <Squares />}
+      {v.has("tech") && <Tech />}
     </div>
   );
 }

@@ -19,15 +19,15 @@ export default function ServicesPage() {
         title="Everything you need to build and grow"
         text="From the first idea to launch and beyond — one team for design, development, deployment and support."
       />
-      <section className="py-24 relative isolate overflow-hidden">
-        <SectionBg variant="squares" />
-        <div className="mx-auto max-w-6xl px-6">
+      <section className="bg-colorful relative isolate overflow-hidden py-24">
+        <SectionBg variant={["blobs", "squares", "tech"]} strength={1.5} />
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <ServicesGrid detailed />
         </div>
       </section>
       <section className="bg-tint border-t border-line py-24 relative isolate overflow-hidden">
         <SectionBg variant="blobs" />
-        <div className="mx-auto max-w-6xl px-6">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHeading eyebrow="How we work" title="A clear, simple process" />
           <div className="mt-14">
             <ProcessSteps />

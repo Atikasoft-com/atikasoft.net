@@ -6,9 +6,10 @@ import { site } from "@/lib/site";
 
 export function Cta({ showContactLink = true }: { showContactLink?: boolean }) {
   return (
-    <section className="py-24">
-      <Reveal className="mx-auto max-w-6xl px-6">
-        <div className="bg-deep anim-deep relative isolate overflow-hidden rounded-3xl px-8 py-16 text-center text-white sm:px-16">
+    <section className="bg-colorful-alt relative isolate overflow-hidden py-24">
+      <SectionBg variant={["blobs", "squares", "tech"]} strength={1.5} />
+      <Reveal className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="bg-deep anim-deep relative isolate overflow-hidden rounded-3xl px-5 py-12 text-center sm:px-8 sm:py-16 text-white sm:px-16">
           <SectionBg variant="squares" />
           <div className="brand-gradient absolute inset-x-0 top-0 h-1" aria-hidden />
           <div className="absolute -top-24 -left-24 h-64 w-64 rounded-full bg-brand-red/25 blur-3xl" aria-hidden />

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { accentAt, software } from "@/lib/content";
-import { card } from "./ui";
+import { card, CardGlow } from "./ui";
 
 export function SoftwareGrid({ limit, detailed = false }: { limit?: number; detailed?: boolean }) {
   const items = software.slice(0, limit);
@@ -13,13 +13,14 @@ export function SoftwareGrid({ limit, detailed = false }: { limit?: number; deta
         const Icon = s.icon;
         return (
           <Reveal key={s.title} delay={(i % 4) * 80}>
-            <article className={`${card} ${a.hoverBorder} relative flex flex-col overflow-hidden p-6`}>
+            <article className={`${card} ${a.hoverBorder} flex flex-col p-6`}>
+              <CardGlow color={["--brand-red", "--brand-purple", "--brand-green"][i % 3]} />
               <span
                 className={`absolute inset-x-0 top-0 h-1 origin-left scale-x-0 ${a.dot} transition-transform duration-500 group-hover:scale-x-100`}
                 aria-hidden
               />
               <div
-                className={`flex h-11 w-11 items-center justify-center rounded-xl ${a.bg} ${a.text} transition-all duration-300 group-hover:scale-110`}
+                className={`card-icon flex h-11 w-11 items-center justify-center rounded-xl ${a.bg} ${a.text} transition-all duration-300 group-hover:scale-110`}
               >
                 <Icon className="h-5 w-5" strokeWidth={1.8} />
               </div>

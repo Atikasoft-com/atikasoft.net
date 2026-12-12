@@ -111,7 +111,7 @@ export function HeroSlider() {
       </button>
 
       {/* Caption + indicators */}
-      <div className="absolute inset-x-0 bottom-0 z-20 mx-auto flex max-w-6xl items-end justify-between gap-6 px-6 pb-5 sm:pb-12 md:pb-16">
+      <div className="absolute inset-x-0 bottom-0 z-20 mx-auto flex max-w-6xl items-end justify-between gap-6 px-4 sm:px-6 pb-5 sm:pb-12 md:pb-16">
         <div key={index} className="min-w-0 max-w-2xl text-white [text-shadow:0_2px_16px_rgba(0,0,0,0.55)]">
           <p className="animate-fade-up inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-[10px] font-medium uppercase tracking-widest backdrop-blur-md sm:text-xs">
             <span className={`h-1.5 w-1.5 rounded-full ${current.dot}`} />

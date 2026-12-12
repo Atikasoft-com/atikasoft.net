@@ -14,9 +14,9 @@ export default function Home() {
     <>
       {/* Hero */}
       <section className="bg-tint relative overflow-hidden isolate">
-        <SectionBg variant="squares" />
+        <SectionBg variant={["blobs", "squares"]} strength={2} />
         <HeroSlider />
-        <div className="mx-auto max-w-6xl px-6 pb-16 md:pb-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 pb-16 md:pb-20">
           <div className="mt-10 grid items-end gap-6 md:mt-14 md:grid-cols-[1.25fr_1fr] md:gap-12">
             <div>
               <span className="animate-fade-up inline-flex [animation-delay:150ms] items-center gap-2 rounded-full border border-line bg-white px-3 py-1 text-xs font-medium text-muted">
@@ -57,8 +57,8 @@ export default function Home() {
 
       {/* Services preview */}
       <section className="bg-tint border-t border-line py-24 relative isolate overflow-hidden">
-        <SectionBg variant="blobs" />
-        <div className="mx-auto max-w-6xl px-6">
+        <SectionBg variant={["blobs", "squares"]} strength={2} />
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHeading
             eyebrow="Our services"
             title="Everything you need to build and grow"
@@ -72,9 +72,9 @@ export default function Home() {
       </section>
 
       {/* Software preview */}
-      <section className="py-24 relative isolate overflow-hidden">
-        <SectionBg variant="grid" />
-        <div className="mx-auto max-w-6xl px-6">
+      <section className="bg-colorful relative isolate overflow-hidden py-24">
+        <SectionBg variant={["blobs", "grid", "tech"]} strength={2} />
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHeading
             eyebrow="Our software"
             title="Ready-made software for your business"
@@ -89,8 +89,8 @@ export default function Home() {
 
       {/* Technologies preview */}
       <section className="bg-tint border-t border-line py-24 relative isolate overflow-hidden">
-        <SectionBg variant="squares" />
-        <div className="mx-auto max-w-6xl px-6">
+        <SectionBg variant={["blobs", "squares", "tech"]} strength={2} />
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHeading
             eyebrow="Technologies we use"
             title="Modern, proven tools"

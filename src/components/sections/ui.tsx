@@ -4,7 +4,12 @@ import { Reveal } from "@/components/reveal";
 import { SectionBg } from "@/components/section-bg";
 
 export const card =
-  "group h-full rounded-2xl border border-line bg-white transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-foreground/5";
+  "card-fx group h-full rounded-2xl border hover:-translate-y-1.5";
+
+/** Drifting glow inside a card; `color` is a CSS var name like "--brand-red". */
+export function CardGlow({ color }: { color?: string }) {
+  return <span className="card-glow" style={color ? ({ "--glow": `var(${color})` } as React.CSSProperties) : undefined} aria-hidden />;
+}
 
 export function SectionHeading({ eyebrow, title, text }: { eyebrow: string; title: string; text?: string }) {
   return (
@@ -35,7 +40,7 @@ export function PageHero({ eyebrow, title, text }: { eyebrow: string; title: str
   return (
     <section className="bg-tint relative isolate overflow-hidden border-b border-line">
       <SectionBg variant="all" strength={1.3} />
-      <div className="mx-auto max-w-3xl px-6 pt-20 pb-16 text-center md:pt-28 md:pb-20">
+      <div className="mx-auto max-w-3xl px-4 sm:px-6 pt-20 pb-16 text-center md:pt-28 md:pb-20">
         <p className="animate-fade-up brand-gradient-text inline-block text-sm font-semibold uppercase tracking-widest">{eyebrow}</p>
         <h1 className="animate-fade-up mt-4 text-4xl font-semibold tracking-tight [animation-delay:100ms] sm:text-5xl">
           {title}

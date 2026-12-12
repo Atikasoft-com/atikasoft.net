@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Mail, MapPin, MessageCircle, Phone, type LucideIcon } from "lucide-react";
 import { Reveal } from "@/components/reveal";
-import { PageHero, card } from "@/components/sections/ui";
+import { PageHero, card, CardGlow } from "@/components/sections/ui";
 import { SocialIcons } from "@/components/social-icons";
 import { accentAt } from "@/lib/content";
 import { site, socialLinks } from "@/lib/site";
@@ -29,16 +29,17 @@ export default function ContactPage() {
         title="Let's build something great"
         text="Tell us about your web application, mobile app or the software you need. We'll reply with a clear plan and estimate."
       />
-      <section className="py-24 relative isolate overflow-hidden">
-        <SectionBg variant="blobs" />
-        <div className="mx-auto grid max-w-6xl gap-10 px-6 lg:grid-cols-[1fr_1.2fr]">
+      <section className="bg-colorful relative isolate overflow-hidden py-24">
+        <SectionBg variant={["blobs", "squares", "tech"]} strength={1.5} />
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_1.2fr]">
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-1">
             {methods.map((m, i) => {
               const a = accentAt(i);
               const Icon = m.icon;
               const body = (
                 <>
-                  <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${a.bg} ${a.text} transition-transform duration-300 group-hover:scale-110`}>
+                  <CardGlow color={["--brand-red", "--brand-purple", "--brand-green"][i % 3]} />
+                  <div className={`card-icon flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${a.bg} ${a.text} transition-transform duration-300 group-hover:scale-110`}>
                     <Icon className="h-5 w-5" strokeWidth={1.8} />
                   </div>
                   <div className="min-w-0">

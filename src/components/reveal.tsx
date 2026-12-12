@@ -25,7 +25,7 @@ export function Reveal({ children, className, delay = 0, as: Tag = "div" }: Reve
           observer.disconnect();
         }
       },
-      { threshold: 0.15, rootMargin: "0px 0px -40px 0px" },
+      { threshold: 0, rootMargin: "0px 0px 100px 0px" },
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -37,7 +37,7 @@ export function Reveal({ children, className, delay = 0, as: Tag = "div" }: Reve
       data-reveal=""
       data-shown={shown ? "" : undefined}
       className={className}
-      style={{ "--reveal-delay": `${delay}ms` } as React.CSSProperties}
+      style={{ "--reveal-delay": `${Math.min(delay * 0.5, 150)}ms` } as React.CSSProperties}
     >
       {children}
     </Tag>

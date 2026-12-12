@@ -11,7 +11,7 @@ export function Footer() {
     <footer className="bg-deep anim-deep relative isolate overflow-hidden text-white">
       <SectionBg variant="squares" />
       <div className="brand-gradient h-1 w-full" aria-hidden />
-      <div className="mx-auto grid max-w-6xl gap-12 px-6 py-16 md:grid-cols-[1.4fr_1fr_1.2fr]">
+      <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 py-16 md:grid-cols-[1.4fr_1fr_1.2fr]">
         <div>
           <Link href="/" className="group inline-flex items-center gap-4">
             <Image
@@ -19,7 +19,7 @@ export function Footer() {
               alt=""
               width={600}
               height={473}
-              className="h-16 w-auto drop-shadow-[0_6px_18px_rgba(0,0,0,0.45)] transition-transform duration-300 group-hover:scale-105"
+              className="h-16 w-auto drop-shadow-[0_6px_18px_rgba(0,0,0,0.45)] transition-transform duration-300 ease-out group-hover:scale-[1.2] group-hover:-rotate-3"
             />
             <span className="text-2xl font-semibold tracking-tight">
               Atika <span className="text-brand-red">Soft</span>
@@ -78,7 +78,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-white/10">
-        <p className="mx-auto max-w-6xl px-6 py-5 text-center text-xs text-white/50">
+        <p className="mx-auto max-w-6xl px-4 sm:px-6 py-5 text-center text-xs text-white/50">
           © <CurrentYear /> {site.name}. All rights reserved.
         </p>
       </div>

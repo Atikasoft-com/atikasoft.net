@@ -18,9 +18,9 @@ export default function ProcessPage() {
         title="A clear, simple process"
         text="Four steps from idea to launch — with full visibility, regular demos and support after go-live."
       />
-      <section className="py-24 relative isolate overflow-hidden">
-        <SectionBg variant="grid" />
-        <div className="mx-auto max-w-5xl px-6">
+      <section className="bg-colorful-alt relative isolate overflow-hidden py-24">
+        <SectionBg variant={["blobs", "grid", "tech"]} strength={1.5} />
+        <div className="mx-auto max-w-5xl px-4 sm:px-6">
           <ProcessSteps detailed />
         </div>
       </section>
