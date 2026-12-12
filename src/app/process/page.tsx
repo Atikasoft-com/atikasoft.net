@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
+import { seo } from "@/lib/seo";
 import { PageHero } from "@/components/sections/ui";
 import { ProcessSteps } from "@/components/sections/process-steps";
 import { WhyUs } from "@/components/sections/why-us";
 import { Cta } from "@/components/sections/cta";
 import { SectionBg } from "@/components/section-bg";
 
-export const metadata: Metadata = {
-  title: "Our Process",
-  description: "How Atika Soft delivers projects: discover, design, develop, launch and support.",
-};
+export const metadata: Metadata = seo.process;
 
 export default function ProcessPage() {
   return (

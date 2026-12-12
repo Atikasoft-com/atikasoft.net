@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
+import { seo } from "@/lib/seo";
 import { PageHero } from "@/components/sections/ui";
 import { TechGroups } from "@/components/sections/tech-grid";
 import { WhyUs } from "@/components/sections/why-us";
 import { Cta } from "@/components/sections/cta";
 import { SectionBg } from "@/components/section-bg";
 
-export const metadata: Metadata = {
-  title: "Technologies",
-  description: "We build with React, Next.js, Laravel, Inertia.js, Alpine.js, Tailwind CSS, MySQL and Flutter.",
-};
+export const metadata: Metadata = seo.technologies;
 
 export default function TechnologiesPage() {
   return (

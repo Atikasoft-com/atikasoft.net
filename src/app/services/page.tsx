@@ -1,15 +1,12 @@
 import type { Metadata } from "next";
+import { seo } from "@/lib/seo";
 import { PageHero, SectionHeading, ViewAll } from "@/components/sections/ui";
 import { ServicesGrid } from "@/components/sections/services-grid";
 import { ProcessSteps } from "@/components/sections/process-steps";
 import { Cta } from "@/components/sections/cta";
 import { SectionBg } from "@/components/section-bg";
 
-export const metadata: Metadata = {
-  title: "Services",
-  description:
-    "Custom web application development, mobile apps, UI/UX design, API integrations, cloud deployment and ongoing support.",
-};
+export const metadata: Metadata = seo.services;
 
 export default function ServicesPage() {
   return (

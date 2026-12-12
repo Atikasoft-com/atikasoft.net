@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { seo } from "@/lib/seo";
 import { Mail, MapPin, MessageCircle, Phone, type LucideIcon } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { PageHero, card, CardGlow } from "@/components/sections/ui";
@@ -7,10 +8,7 @@ import { accentAt } from "@/lib/content";
 import { site, socialLinks } from "@/lib/site";
 import { SectionBg } from "@/components/section-bg";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: `Contact Atika Soft — call ${site.phone} or email ${site.email}. ${site.address}.`,
-};
+export const metadata: Metadata = seo.contact;
 
 const methods: { label: string; value: string; href?: string; icon: LucideIcon; external?: boolean }[] = [
   { label: "Call us", value: site.phoneDisplay, href: `tel:${site.phoneIntl}`, icon: Phone },

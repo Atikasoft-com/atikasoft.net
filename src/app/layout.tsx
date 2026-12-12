@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { siteUrl } from "@/lib/seo";
 import { Header } from "@/components/header";
 import { Topbar } from "@/components/topbar";
 import { CardFx } from "@/components/card-fx";
+import { SmoothScroll } from "@/components/smooth-scroll";
 import { Footer } from "@/components/footer";
 
 const geistSans = Geist({
@@ -17,21 +19,28 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://atikasoft.net"),
+  metadataBase: new URL(siteUrl),
   title: {
-    default: "Atika Soft — Custom Web Applications & Mobile Apps",
+    default: "Atika Soft | Professional Website & Software Development Company",
     template: "%s | Atika Soft",
   },
   description:
-    "Atika Soft is a software development company building custom web applications and mobile apps for growing businesses.",
-  openGraph: {
-    title: "Atika Soft — Custom Web Applications & Mobile Apps",
-    description:
-      "We design and build custom web applications and mobile apps that help businesses grow.",
-    siteName: "Atika Soft",
-    images: ["/logo.png"],
-    type: "website",
-  },
+    "Atika Soft builds custom websites, web applications, mobile apps and business software for growing businesses.",
+  applicationName: "Atika Soft",
+  keywords: [
+    "Atika Soft",
+    "software development company",
+    "website development",
+    "web application development",
+    "mobile app development",
+    "ERP software",
+    "POS software",
+    "inventory management software",
+    "hospital management software",
+    "Rangpur",
+    "Bangladesh",
+  ],
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -51,6 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main className="flex-1">{children}</main>
         <Footer />
         <CardFx />
+        <SmoothScroll />
       </body>
     </html>
   );

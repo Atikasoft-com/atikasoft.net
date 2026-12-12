@@ -178,3 +178,16 @@ export const reasons = [
   { title: "Modern technology", text: "Proven, up-to-date stacks that are fast, secure and easy to scale." },
   { title: "Long-term partner", text: "We stay with you after launch with support and improvements." },
 ];
+
+export type Client = { name: string; src: string; width: number; height: number; dark?: boolean };
+
+/** Client logos (public/images/clients). `dark` puts a logo with white text on a dark tile. */
+export const clients: Client[] = [
+  { name: "Seba Help Line BD", src: "/images/clients/seba-helpline-bd.png", width: 1200, height: 120 },
+  { name: "eRajjo", src: "/images/clients/erajjo.png", width: 1200, height: 360 },
+  { name: "Illiteracy and Poverty Alleviation Assistance Organization (IPAO)", src: "/images/clients/ipao.png", width: 600, height: 600 },
+  { name: "Merged", src: "/images/clients/merged.png", width: 352, height: 114, dark: true },
+  { name: "Global Trade Solutions", src: "/images/clients/gts.png", width: 358, height: 187 },
+  { name: "Universe Style", src: "/images/clients/universe-style.png", width: 609, height: 215 },
+  { name: "Client", src: "/images/clients/client-7.png", width: 149, height: 120 },
+];

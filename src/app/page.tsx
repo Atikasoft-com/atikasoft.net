@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { seo } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { HeroSlider } from "@/components/hero-slider";
@@ -7,7 +9,11 @@ import { SoftwareGrid } from "@/components/sections/software-grid";
 import { TechGrid } from "@/components/sections/tech-grid";
 import { WhyUs } from "@/components/sections/why-us";
 import { Cta } from "@/components/sections/cta";
+import { ClientsMarquee } from "@/components/sections/clients";
+import { Reveal } from "@/components/reveal";
 import { SectionBg } from "@/components/section-bg";
+
+export const metadata: Metadata = seo.home;
 
 export default function Home() {
   return (
@@ -104,6 +110,22 @@ export default function Home() {
       </section>
 
       <WhyUs />
+
+      {/* Clients */}
+      <section className="bg-colorful relative isolate overflow-hidden border-t border-line py-20">
+        <SectionBg variant={["blobs", "squares"]} strength={1.5} logo={false} />
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <SectionHeading
+            eyebrow="Our clients"
+            title="Trusted by businesses & organizations"
+            text="Companies and organizations across Bangladesh rely on Atika Soft for their websites and software."
+          />
+        </div>
+        <Reveal className="mt-12">
+          <ClientsMarquee />
+        </Reveal>
+      </section>
+
       <Cta />
     </>
   );

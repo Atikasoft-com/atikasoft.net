@@ -25,7 +25,7 @@ export function Reveal({ children, className, delay = 0, as: Tag = "div" }: Reve
           observer.disconnect();
         }
       },
-      { threshold: 0, rootMargin: "0px 0px 100px 0px" },
+      { threshold: 0, rootMargin: "0px 0px -8% 0px" },
     );
     observer.observe(el);
     return () => observer.disconnect();

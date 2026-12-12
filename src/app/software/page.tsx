@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
+import { seo } from "@/lib/seo";
 import { PageHero } from "@/components/sections/ui";
 import { SoftwareGrid } from "@/components/sections/software-grid";
 import { Cta } from "@/components/sections/cta";
 import { SectionBg } from "@/components/section-bg";
 
-export const metadata: Metadata = {
-  title: "Software",
-  description:
-    "Ready-made business software: inventory, e-commerce, ERP, hospital, pharmacy, POS, hotel and courier management.",
-};
+export const metadata: Metadata = seo.software;
 
 export default function SoftwarePage() {
   return (
