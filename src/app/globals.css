@@ -2,25 +2,76 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #0f0f14;
+  --muted: #5b5b6b;
+  --line: #ececf1;
+  --surface: #f7f7fa;
+
+  /* Brand */
+  --brand-red: #e11d2e;
+  --brand-green: #16a34a;
+  --brand-purple: #7c3aed;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-surface: var(--surface);
+  --color-brand-red: var(--brand-red);
+  --color-brand-green: var(--brand-green);
+  --color-brand-purple: var(--brand-purple);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--brand-purple) 20%, transparent);
+}
+
+.brand-gradient {
+  background-image: linear-gradient(
+    90deg,
+    var(--brand-red),
+    var(--brand-purple) 55%,
+    var(--brand-green)
+  );
+}
+
+.brand-gradient-text {
+  background-image: linear-gradient(
+    90deg,
+    var(--brand-red),
+    var(--brand-purple) 60%,
+    var(--brand-green)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at top, black 30%, transparent 75%);
+}
+
+/* Mobile menu (details/summary, no JS) */
+details.mobile-nav > summary {
+  list-style: none;
+}
+details.mobile-nav > summary::-webkit-details-marker {
+  display: none;
 }
