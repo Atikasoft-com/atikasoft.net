@@ -140,28 +140,19 @@ h1, h2, h3 {
 }
 
 /* Typed hero text: each character appears in its turn, carrying the caret.
-   Hidden with color, not opacity: opacity runs on the compositor and drifts
-   ahead of the caret when the page is busy. */
-@keyframes type-in {
-  from { color: transparent; }
+   Letter and caret share one animation so they can't drift apart on a busy
+   page; step-end holds each keyframe until the next. */
+@keyframes type-char {
+  0% { color: transparent; }
+  0.1%, 100% { color: inherit; box-shadow: 2px 0 0 #fff; }
 }
-@keyframes type-caret {
-  from, to { box-shadow: 2px 0 0 #fff; }
+@keyframes type-last {
+  0% { color: transparent; }
+  0.1%, 25%, 50%, 75% { color: inherit; box-shadow: 2px 0 0 #fff; }
+  14%, 39%, 64%, 89%, 100% { color: inherit; box-shadow: 2px 0 0 transparent; }
 }
-@keyframes caret-blink {
-  0%, 55% { box-shadow: 2px 0 0 #fff; }
-  56%, 100% { box-shadow: 2px 0 0 transparent; }
-}
-.typed-char {
-  animation:
-    type-in 1ms linear var(--at) backwards,
-    type-caret var(--slot) linear var(--at);
-}
-.typed-last {
-  animation:
-    type-in 1ms linear var(--at) backwards,
-    caret-blink 0.9s linear var(--at) 4;
-}
+.typed-char { animation: type-char var(--slot) step-end var(--at) backwards; }
+.typed-last { animation: type-last 3.6s step-end var(--at) backwards; }
 
 /* Header line doubles as a reading-progress bar */
 @keyframes scroll-progress {

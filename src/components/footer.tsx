@@ -76,7 +76,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-white/10">
-        <p className="mx-auto max-w-6xl px-4 sm:px-6 py-5 text-center text-xs text-white/60">
+        <p className="mx-auto max-w-6xl py-5 pl-4 pr-20 text-xs text-white/60 sm:px-24 sm:text-center">
           © <CurrentYear /> {site.name}. All rights reserved.
         </p>
       </div>

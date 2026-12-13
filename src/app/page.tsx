@@ -47,7 +47,7 @@ export default function Home() {
             text="From the first idea to launch and beyond — one team for design, development and support."
           />
           <div className="mt-7 md:mt-9">
-            <ServicesGrid limit={3} />
+            <ServicesGrid limit={6} />
           </div>
           <ViewAll href="/services">View all services</ViewAll>
         </div>

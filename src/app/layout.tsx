@@ -6,6 +6,7 @@ import { Header } from "@/components/header";
 import { Topbar } from "@/components/topbar";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { Footer } from "@/components/footer";
+import { WhatsAppButton } from "@/components/whatsapp-button";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -40,6 +41,7 @@ export const metadata: Metadata = {
     "Bangladesh",
   ],
   robots: { index: true, follow: true },
+  verification: { google: "dkaqk2e87syZxZMHVT8mbiWgaHFsYsPE1w2FB-4aGo8" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -58,6 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
+        <WhatsAppButton />
         <SmoothScroll />
       </body>
     </html>
