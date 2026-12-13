@@ -38,18 +38,6 @@ export default function Home() {
         </div>
       </HeroSlider>
 
-      {/* Clients */}
-      <section className="section-white border-y border-line py-7 md:py-8">
-        <Reveal>
-          <h2 className="px-4 text-center text-xl font-semibold md:text-2xl">
-            Trusted by businesses & organizations across Bangladesh and internationally
-          </h2>
-          <div className="mx-auto mt-5 max-w-6xl">
-            <ClientsMarquee />
-          </div>
-        </Reveal>
-      </section>
-
       {/* Services preview */}
       <section className="section-white py-10 md:py-14">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -63,6 +51,18 @@ export default function Home() {
           </div>
           <ViewAll href="/services">View all services</ViewAll>
         </div>
+      </section>
+
+      {/* Clients */}
+      <section className="section-white border-t border-line py-7 md:py-8">
+        <Reveal>
+          <h2 className="px-4 text-center text-xl font-semibold md:text-2xl">
+            Trusted by businesses & organizations across Bangladesh and internationally
+          </h2>
+          <div className="mx-auto mt-5 max-w-6xl">
+            <ClientsMarquee />
+          </div>
+        </Reveal>
       </section>
 
       {/* Software preview */}
