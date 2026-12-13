@@ -7,6 +7,7 @@ import { Topbar } from "@/components/topbar";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { Footer } from "@/components/footer";
 import { WhatsAppButton } from "@/components/whatsapp-button";
+import { GoogleTagManager } from "@/components/google-tag-manager";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -62,6 +63,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         <WhatsAppButton />
         <SmoothScroll />
+        <GoogleTagManager />
       </body>
     </html>
   );
