@@ -6,8 +6,8 @@ function LogoTile({ c, dup = false }: { c: Client; dup?: boolean }) {
   return (
     <li className={`shrink-0 ${dup ? "clients-dup" : ""}`} aria-hidden={dup || undefined}>
       <div
-        className={`client-tile group flex h-24 w-48 items-center justify-center rounded-2xl border px-6 sm:h-28 sm:w-56 ${
-          c.dark ? "border-white/10 bg-foreground" : "border-white bg-white"
+        className={`group flex h-24 w-48 items-center justify-center rounded-xl border px-6 sm:h-28 sm:w-56 ${
+          c.dark ? "border-white/10 bg-foreground" : "border-line bg-white"
         }`}
         title={dup ? undefined : c.name}
       >
@@ -18,7 +18,7 @@ function LogoTile({ c, dup = false }: { c: Client; dup?: boolean }) {
           height={c.height}
           sizes="200px"
           loading="eager"
-          className="h-auto max-h-16 w-auto max-w-full object-contain transition-transform duration-300 group-hover:scale-110 sm:max-h-[72px]"
+          className="h-auto max-h-16 w-auto max-w-full object-contain transition-transform duration-300 group-hover:scale-105 sm:max-h-[72px]"
         />
       </div>
     </li>

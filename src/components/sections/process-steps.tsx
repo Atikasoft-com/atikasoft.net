@@ -1,7 +1,7 @@
 import { Check } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { accentAt, steps } from "@/lib/content";
-import { card, CardGlow } from "./ui";
+import { card } from "./ui";
 
 export function ProcessSteps({ detailed = false }: { detailed?: boolean }) {
   if (detailed) {
@@ -11,10 +11,9 @@ export function ProcessSteps({ detailed = false }: { detailed?: boolean }) {
           const a = accentAt(i);
           return (
             <Reveal as="li" key={s.n} delay={(i % 2) * 100}>
-              <div className={`${card} ${a.hoverBorder} p-6 sm:p-8`}>
-                <CardGlow color={["--brand-red", "--brand-purple", "--brand-green"][i % 3]} />
+              <div className={`${card} p-6 sm:p-8`}>
                 <div className="flex items-center gap-4">
-                  <span className={`card-icon flex h-12 w-12 items-center justify-center rounded-2xl font-mono text-sm font-semibold ${a.bg} ${a.text} transition-transform duration-300 group-hover:scale-110`}>
+                  <span className={`card-icon flex h-12 w-12 items-center justify-center rounded-2xl font-mono text-sm font-semibold ${a.bg} ${a.text}`}>
                     {s.n}
                   </span>
                   <h3 className="text-xl font-semibold tracking-tight">{s.title}</h3>

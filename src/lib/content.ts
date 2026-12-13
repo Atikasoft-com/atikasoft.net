@@ -29,10 +29,10 @@ import {
 
 export type Accent = "red" | "purple" | "green";
 
-export const accent: Record<Accent, { text: string; bg: string; dot: string; hoverBorder: string }> = {
-  red: { text: "text-brand-red", bg: "bg-brand-red/10", dot: "bg-brand-red", hoverBorder: "hover:border-brand-red/40" },
-  purple: { text: "text-brand-purple", bg: "bg-brand-purple/10", dot: "bg-brand-purple", hoverBorder: "hover:border-brand-purple/40" },
-  green: { text: "text-brand-green", bg: "bg-brand-green/10", dot: "bg-brand-green", hoverBorder: "hover:border-brand-green/40" },
+export const accent: Record<Accent, { text: string; bg: string; dot: string }> = {
+  red: { text: "text-brand-red", bg: "bg-brand-red/10", dot: "bg-brand-red" },
+  purple: { text: "text-brand-purple", bg: "bg-brand-purple/10", dot: "bg-brand-purple" },
+  green: { text: "text-brand-green", bg: "bg-brand-green/10", dot: "bg-brand-green" },
 };
 
 /** Cycle red → purple → green by index. */

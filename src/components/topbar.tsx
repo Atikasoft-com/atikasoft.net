@@ -4,7 +4,7 @@ import { SocialIcons } from "@/components/social-icons";
 
 export function Topbar() {
   return (
-    <div className="brand-gradient text-white">
+    <div className="bg-foreground text-white/85">
       <div className="mx-auto flex h-8 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 text-xs">
         <div className="flex min-w-0 items-center gap-5">
           <a href={`tel:${site.phoneIntl}`} className="flex items-center gap-1.5 transition-opacity hover:opacity-80">

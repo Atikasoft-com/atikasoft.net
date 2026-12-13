@@ -2,15 +2,17 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #0f0f14;
-  --muted: #5b5b6b;
-  --line: #ececf1;
-  --surface: #f7f7fa;
+  --foreground: #11111a;
+  --muted: #565666;
+  --line: #e6e6ec;
+  --surface: #f6f6f9;
 
   /* Brand */
-  --brand-red: #e11d2e;
-  --brand-green: #16a34a;
-  --brand-purple: #7c3aed;
+  --brand-red: #d71a2b;
+  --brand-green: #15803d;
+  --brand-purple: #6d35d9;
+
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 @theme inline {
@@ -26,80 +28,70 @@
   --font-mono: var(--font-geist-mono);
 }
 
+@theme {
+  --animate-hero-zoom: hero-zoom 7s linear forwards;
+  --animate-progress: progress 6s linear forwards;
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  @keyframes hero-zoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.06); }
+  }
+  @keyframes progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: none; }
+  }
+}
 
 body {
   background: var(--background);
   color: var(--foreground);
 }
-
+h1, h2, h3 {
+  text-wrap: balance;
+}
 ::selection {
-  background: color-mix(in srgb, var(--brand-purple) 20%, transparent);
+  background: color-mix(in srgb, var(--brand-red) 18%, transparent);
 }
 
+/* Logo colors as a thin signature line (header, CTA, footer) */
 .brand-gradient {
-  background-image: linear-gradient(
-    90deg,
-    var(--brand-red),
-    var(--brand-purple) 55%,
-    var(--brand-green)
-  );
+  background-image: linear-gradient(90deg, var(--brand-red), var(--brand-purple) 55%, var(--brand-green));
 }
 
-.brand-gradient-text {
-  background-image: linear-gradient(
-    90deg,
-    var(--brand-red),
-    var(--brand-purple) 60%,
-    var(--brand-green)
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+/* ---------- Buttons ---------- */
+.btn-primary {
+  background-color: var(--brand-red);
+  color: #fff;
+  transition: background-color 0.2s ease, translate 0.2s ease, scale 0.2s ease;
+}
+.btn-primary:hover {
+  background-color: color-mix(in srgb, var(--brand-red) 84%, black);
+}
+.btn-primary:active {
+  scale: 0.97;
 }
 
-.grid-bg {
-  background-image:
-    linear-gradient(to right, var(--line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse at top, black 30%, transparent 75%);
+/* ---------- Section surfaces ---------- */
+.section-white,
+.section-soft {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
 }
+.section-white { background-color: var(--background); }
+.section-soft { background-color: var(--surface); }
+.bg-deep { background-color: #12101c; }
 
-/* Mobile menu (details/summary, no JS) */
-details.mobile-nav > summary {
-  list-style: none;
-}
-details.mobile-nav > summary::-webkit-details-marker {
-  display: none;
-}
-
-/* ---------- Animations ---------- */
-@theme {
-  --animate-hero-zoom: hero-zoom 3s linear forwards;
-  --animate-progress: progress 3s linear forwards;
-  --animate-fade-up: fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-
-  @keyframes hero-zoom {
-    from { transform: scale(1); }
-    to { transform: scale(1.05); }
-  }
-  @keyframes progress {
-    from { width: 0%; }
-    to { width: 100%; }
-  }
-  @keyframes fade-up {
-    from { opacity: 0; transform: translateY(24px); }
-    to { opacity: 1; transform: none; }
-  }
-}
-
-/* Scroll-triggered arrival (see components/reveal.tsx) */
+/* ---------- Scroll arrival (components/reveal.tsx) ---------- */
 [data-reveal] {
   opacity: 0;
-  transform: translateY(28px);
-  transition:
-    opacity 0.7s ease,
-    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transform: translateY(24px);
+  transition: opacity 0.6s ease-out, transform 0.6s var(--ease-out-soft);
   transition-delay: var(--reveal-delay, 0ms);
 }
 [data-reveal][data-shown] {
@@ -107,506 +99,103 @@ details.mobile-nav > summary::-webkit-details-marker {
   transform: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  [data-reveal] {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-}
-
-/* ---------- Brand gradient utilities ---------- */
-/* Primary button: red → purple, shifts toward green on hover */
-.btn-gradient {
-  background-image: linear-gradient(90deg, var(--brand-red), var(--brand-purple), var(--brand-green));
-  background-size: 200% 100%;
-  background-position: 0% 0;
-  transition:
-    background-position 0.5s ease,
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
-}
-.btn-gradient:hover {
-  background-position: 100% 0;
-}
-
-/* Colorful tinted section background (no plain white sections) */
-/* bg-tint: see ::before layer below */
-
-/* Deep brand gradient for dark surfaces (footer, CTA) */
-.bg-deep {
-  background-image:
-    radial-gradient(60% 80% at 0% 0%, color-mix(in srgb, var(--brand-red) 45%, transparent), transparent 70%),
-    radial-gradient(60% 80% at 100% 100%, color-mix(in srgb, var(--brand-green) 35%, transparent), transparent 70%),
-    linear-gradient(135deg, #1a0710, #1d0b3d 50%, #04210f);
-}
-
-/* ---------- Animated section backgrounds (components/section-bg.tsx) ---------- */
-@keyframes blob-a {
-  0% { transform: translate(0, 0) scale(1); }
-  33% { transform: translate(8%, 12%) scale(1.15); }
-  66% { transform: translate(-6%, 6%) scale(0.92); }
-  100% { transform: translate(0, 0) scale(1); }
-}
-@keyframes blob-b {
-  0% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(-12%, -8%) scale(1.2); }
-  100% { transform: translate(0, 0) scale(1); }
-}
-@keyframes grid-pan {
-  from { background-position: 0 0, 0 0; }
-  to { background-position: 56px 56px, 56px 56px; }
-}
-@keyframes shimmer-x {
-  from { transform: translateX(-100%); }
-  to { transform: translateX(100vw); }
-}
-@keyframes float-square {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-28px) rotate(18deg); }
-}
-@keyframes deep-shift {
-  0%, 100% { background-position: 0% 0%, 100% 100%, 0 0; }
-  50% { background-position: 30% 20%, 70% 80%, 0 0; }
-}
-
-.anim-blob {
-  position: absolute;
-  border-radius: 9999px;
-  will-change: transform;
-}
-.anim-blob-a { animation: blob-a 18s ease-in-out infinite; }
-.anim-blob-b { animation: blob-b 22s ease-in-out infinite; }
-
-.anim-grid {
-  background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--brand-purple) 9%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--brand-purple) 9%, transparent) 1px, transparent 1px);
-  background-size: 56px 56px;
-  inset: -56px 0 0 -56px !important;
-  animation: grid-move 6s linear infinite;
-  will-change: transform;
-  mask-image: radial-gradient(ellipse at center, black 35%, transparent 80%);
-}
-@keyframes grid-move {
-  to { transform: translate(56px, 56px); }
-}
-.anim-shimmer {
-  animation: shimmer-x 7s linear infinite;
-}
-.anim-square {
-  position: absolute;
-  border-radius: 22%;
-  animation: float-square ease-in-out infinite;
-  will-change: transform;
-}
-.bg-deep.anim-deep::before {
-  content: "";
-  position: absolute;
-  inset: -20%;
-  z-index: -20;
-  pointer-events: none;
-  background:
-    radial-gradient(40% 50% at 25% 25%, color-mix(in srgb, var(--brand-purple) 35%, transparent), transparent 70%),
-    radial-gradient(35% 45% at 75% 70%, color-mix(in srgb, var(--brand-red) 28%, transparent), transparent 70%);
-  animation: bg-drift 16s ease-in-out infinite;
-  will-change: transform;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .anim-blob-a, .anim-blob-b, .anim-grid, .anim-shimmer, .anim-square, .bg-deep.anim-deep::before {
-    animation: none;
-  }
-}
-
-/* Tech layer (SectionBg variant="tech") */
-@keyframes spin-slow { to { transform: rotate(360deg); } }
-@keyframes float-icon {
-  0%, 100% { transform: translate(0, 0) rotate(-6deg); }
-  50% { transform: translate(10px, -22px) rotate(6deg); }
-}
-@keyframes dash-flow { to { stroke-dashoffset: -400; } }
-@keyframes pulse-dot {
-  0%, 100% { opacity: 0.35; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.6); }
-}
-.anim-spin-slow { animation: spin-slow 40s linear infinite; }
-.anim-spin-rev { animation: spin-slow 55s linear infinite reverse; }
-.anim-float-icon { animation: float-icon ease-in-out infinite; will-change: transform; }
-.anim-dash { stroke-dasharray: 18 382; animation: dash-flow 4s linear infinite; }
-.anim-pulse-dot { transform-box: fill-box; transform-origin: center; animation: pulse-dot 2.4s ease-in-out infinite; }
-
-@media (prefers-reduced-motion: reduce) {
-  .anim-spin-slow, .anim-spin-rev, .anim-float-icon, .anim-dash, .anim-pulse-dot { animation: none; }
-}
-
-/* ---------- Card effects (.card-fx, see components/sections/ui.tsx + card-fx.tsx) ---------- */
-@property --card-angle {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-@keyframes card-border-spin { to { --card-angle: 360deg; } }
-@keyframes icon-bob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-5px); }
-}
-@keyframes icon-pop {
-  0% { transform: translateY(0) scale(1) rotate(0); }
-  35% { transform: translateY(-8px) scale(1.15) rotate(-10deg); }
-  65% { transform: translateY(0) scale(0.95) rotate(6deg); }
-  100% { transform: translateY(0) scale(1.08) rotate(0); }
-}
-@keyframes card-glow-drift {
-  0%, 100% { transform: translate(0, 0); }
-  50% { transform: translate(-30%, 25%); }
-}
-
+/* ---------- Cards ----------
+   The highlighted state runs on hover/focus, and on touch screens while the
+   card crosses the middle of the viewport ([data-active], set by Reveal). */
 .card-fx {
+  --c: var(--brand-purple);
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition:
-    transform 0.25s ease-out,
-    translate 0.3s ease,
-    box-shadow 0.3s ease,
-    border-color 0.3s ease;
+  background-color: #fff;
+  box-shadow: 0 1px 2px rgba(17, 17, 26, 0.04);
+  transition: translate 0.35s var(--ease-out-soft), box-shadow 0.35s ease, border-color 0.35s ease;
 }
-/* Rotating gradient border, shown on hover */
+:nth-child(3n + 1) > .card-fx { --c: var(--brand-red); }
+:nth-child(3n + 2) > .card-fx { --c: var(--brand-purple); }
+:nth-child(3n + 3) > .card-fx { --c: var(--brand-green); }
+/* Technology cards use each technology's own brand color */
+.card-fx[style*="--brand"] { --c: var(--brand); }
+
+/* Accent line that draws across the top edge */
 .card-fx::before {
   content: "";
   position: absolute;
-  inset: 0;
-  z-index: 2;
-  border-radius: inherit;
-  padding: 1.5px;
-  background: conic-gradient(from var(--card-angle), var(--brand-red), var(--brand-purple), var(--brand-green), var(--brand-red));
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0;
-  transition: opacity 0.35s ease;
-  animation: card-border-spin 4s linear infinite paused;
-  pointer-events: none;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--c);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease-out-soft);
 }
-/* Shine sweep + cursor spotlight */
-.card-fx::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background:
-    linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.75) 50%, transparent 65%) no-repeat,
-    radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--brand-purple) 10%, transparent), transparent 65%);
-  background-size: 250% 100%, 100% 100%;
-  background-position: 150% 0, 0 0;
-  opacity: 0;
-  transition:
-    opacity 0.3s ease,
-    background-position 0.9s ease;
-  pointer-events: none;
-}
-.card-fx:hover::before,
-.card-fx:focus-within::before {
-  opacity: 1;
-  animation-play-state: running;
-}
-.card-fx:hover::after {
-  opacity: 1;
-  background-position: -50% 0, 0 0;
-}
-/* Slowly drifting inner glow (always on) */
-.card-fx > .card-glow {
-  position: absolute;
-  top: -40%;
-  right: -40%;
-  z-index: -2;
-  width: 80%;
-  height: 80%;
-  border-radius: 9999px;
-  background: radial-gradient(circle, color-mix(in srgb, var(--glow, var(--brand-purple)) 9%, transparent), transparent 70%);
-  animation: card-glow-drift 9s ease-in-out infinite;
-  pointer-events: none;
-}
-/* Icon: gentle bob, pop on hover. Stagger by grid position. */
 .card-fx .card-icon {
-  animation: icon-bob 3.6s ease-in-out infinite;
+  transition: scale 0.35s var(--ease-out-soft), rotate 0.35s var(--ease-out-soft);
 }
-:nth-child(3n + 2) > .card-fx .card-icon { animation-delay: -1.2s; }
-:nth-child(3n + 3) > .card-fx .card-icon { animation-delay: -2.4s; }
-:nth-child(3n + 2) > .card-fx > .card-glow { animation-delay: -3s; }
-:nth-child(3n + 3) > .card-fx > .card-glow { animation-delay: -6s; }
-.card-fx:hover .card-icon {
-  animation: icon-pop 0.6s ease-out forwards;
-}
-
-/* Richer arrival for revealed content */
-[data-reveal] {
-  transform: translateY(18px);
-  scale: 0.97;
-  transition:
-    opacity 0.4s ease-out,
-    transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
-    scale 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-[data-reveal][data-shown] {
-  scale: 1;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .card-fx { transform: none; }
-  .card-fx::before, .card-fx > .card-glow, .card-fx .card-icon, .card-fx:hover .card-icon { animation: none; }
-  [data-reveal] { filter: none; scale: 1; }
-}
-
-/* Colorful backgrounds for the formerly white sections */
-/* bg-colorful: see ::before layer below */
-/* bg-colorful-alt: see ::before layer below */
-
-/* ---------- Colorful cards (cycle red → purple → green by grid position) ---------- */
-/* Registered so the tint strength can animate smoothly on hover */
-@property --tint {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 24%;
-}
-@property --tint2 {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 20%;
-}
-@property --base {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 11%;
-}
-.card-fx {
-  --c: var(--brand-purple);
-  --c2: var(--brand-green);
-  background-image:
-    radial-gradient(120% 95% at 0% 0%, color-mix(in srgb, var(--c) var(--tint), transparent), transparent 62%),
-    radial-gradient(110% 95% at 100% 100%, color-mix(in srgb, var(--c2) var(--tint2), transparent), transparent 62%),
-    linear-gradient(145deg, color-mix(in srgb, var(--c) var(--base), white), color-mix(in srgb, var(--c2) calc(var(--base) - 2%), white));
-  border-color: color-mix(in srgb, var(--c) 30%, white) !important;
-  box-shadow:
-    0 10px 28px -12px color-mix(in srgb, var(--c) 45%, transparent),
-    inset 0 1px 0 rgba(255, 255, 255, 0.7);
-  transition:
-    --tint 0.45s ease,
-    --tint2 0.45s ease,
-    --base 0.45s ease,
-    transform 0.25s ease-out,
-    translate 0.3s ease,
-    scale 0.3s ease,
-    box-shadow 0.35s ease,
-    border-color 0.3s ease;
-}
-:nth-child(3n + 1) > .card-fx { --c: var(--brand-red); --c2: var(--brand-purple); }
-:nth-child(3n + 2) > .card-fx { --c: var(--brand-purple); --c2: var(--brand-green); }
-:nth-child(3n + 3) > .card-fx { --c: var(--brand-green); --c2: var(--brand-red); }
-/* Technology cards use each technology's own brand color */
-.card-fx[style*="--brand"] { --c: var(--brand); --c2: var(--brand-purple); }
 
 .card-fx:hover,
-.card-fx:focus-visible {
-  --tint: 42%;
-  --tint2: 34%;
-  --base: 18%;
-  scale: 1.02;
-  border-color: transparent !important;
-  box-shadow:
-    0 28px 60px -18px color-mix(in srgb, var(--c) 60%, transparent),
-    0 0 0 4px color-mix(in srgb, var(--c) 14%, transparent),
-    0 0 40px -6px color-mix(in srgb, var(--c2) 45%, transparent);
+.card-fx:focus-within,
+[data-active] > .card-fx {
+  translate: 0 -4px;
+  border-color: color-mix(in srgb, var(--c) 35%, var(--line));
+  box-shadow: 0 18px 36px -18px color-mix(in srgb, var(--c) 35%, rgba(17, 17, 26, 0.35));
 }
-.card-fx > .card-glow {
-  transition: opacity 0.4s ease, scale 0.4s ease;
+.card-fx:hover::before,
+.card-fx:focus-within::before,
+[data-active] > .card-fx::before {
+  transform: scaleX(1);
 }
-.card-fx:hover > .card-glow {
-  scale: 1.6;
-  opacity: 1;
-}
-@media (prefers-reduced-motion: reduce) {
-  .card-fx:hover { scale: 1; }
+.card-fx:hover .card-icon,
+[data-active] > .card-fx .card-icon {
+  scale: 1.1;
+  rotate: -4deg;
 }
 
-/* Colorful section backgrounds: painted once on an oversized layer that drifts
-   with transform (GPU-composited, no per-frame repaint). */
-.bg-tint,
-.bg-colorful,
-.bg-colorful-alt {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
+/* ---------- Section backgrounds (components/section-bg.tsx) ---------- */
+@keyframes glow-drift {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-14%, 12%); }
 }
-.bg-tint::before,
-.bg-colorful::before,
-.bg-colorful-alt::before {
-  content: "";
-  position: absolute;
-  inset: -15%;
-  z-index: -20;
-  pointer-events: none;
-  animation: bg-drift 18s ease-in-out infinite;
-  will-change: transform;
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes dash-flow { to { stroke-dashoffset: -400; } }
+@keyframes pulse-dot {
+  0%, 100% { opacity: 0.35; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.5); }
 }
-.bg-tint::before {
+.anim-glow { animation: glow-drift 14s ease-in-out infinite; }
+.anim-spin-slow { animation: spin-slow 40s linear infinite; }
+.anim-dash { stroke-dasharray: 22 378; animation: dash-flow 5s linear infinite; }
+.anim-pulse-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse-dot 2.6s ease-in-out infinite;
+}
+.bg-grid {
   background-image:
-    radial-gradient(60% 70% at 100% 0%, color-mix(in srgb, var(--brand-purple) 20%, transparent), transparent 70%),
-    radial-gradient(60% 70% at 0% 60%, color-mix(in srgb, var(--brand-red) 15%, transparent), transparent 70%),
-    radial-gradient(70% 60% at 80% 100%, color-mix(in srgb, var(--brand-green) 16%, transparent), transparent 70%),
-    linear-gradient(160deg, #f7f0ff, #fff4f5 50%, #effbf3);
-}
-.bg-colorful::before {
-  background-image:
-    radial-gradient(70% 60% at 0% 0%, color-mix(in srgb, var(--brand-red) 16%, transparent), transparent 70%),
-    radial-gradient(60% 60% at 100% 30%, color-mix(in srgb, var(--brand-purple) 18%, transparent), transparent 70%),
-    radial-gradient(70% 60% at 30% 100%, color-mix(in srgb, var(--brand-green) 15%, transparent), transparent 70%),
-    linear-gradient(120deg, #fff5f6, #f6f0ff 50%, #f0fbf4);
-}
-.bg-colorful-alt::before {
-  background-image:
-    radial-gradient(70% 60% at 100% 0%, color-mix(in srgb, var(--brand-green) 16%, transparent), transparent 70%),
-    radial-gradient(60% 60% at 0% 40%, color-mix(in srgb, var(--brand-purple) 18%, transparent), transparent 70%),
-    radial-gradient(70% 60% at 70% 100%, color-mix(in srgb, var(--brand-red) 15%, transparent), transparent 70%),
-    linear-gradient(240deg, #f0fbf4, #f6f0ff 50%, #fff5f6);
-}
-@keyframes bg-drift {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  33% { transform: translate(5%, 4%) scale(1.06); }
-  66% { transform: translate(-4%, 5%) scale(1.03); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .bg-tint::before, .bg-colorful::before, .bg-colorful-alt::before { animation: none; }
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at top right, black, transparent 70%);
 }
 
-/* ---------- Realistic 3D look for background objects ---------- */
-/* Glossy tile, like the pixel squares in the logo */
-.gloss-tile {
-  background:
-    linear-gradient(150deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 45%),
-    linear-gradient(145deg, color-mix(in srgb, var(--c) 75%, white), var(--c) 55%, color-mix(in srgb, var(--c) 70%, black));
-  box-shadow:
-    0 8px 16px -6px color-mix(in srgb, var(--c) 65%, transparent),
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.7),
-    inset 0 -2px 3px rgba(0, 0, 0, 0.28);
-  opacity: 0.9;
+/* ---------- Mobile menu (details/summary, no JS) ---------- */
+details.mobile-nav > summary { list-style: none; }
+details.mobile-nav > summary::-webkit-details-marker { display: none; }
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-8px) scale(0.97); }
+  to { opacity: 1; transform: none; }
 }
-/* Shiny sphere riding the orbit rings */
-.gloss-sphere {
-  border-radius: 9999px;
-  background: radial-gradient(circle at 32% 28%, #fff 0%, color-mix(in srgb, var(--c) 55%, white) 18%, var(--c) 55%, color-mix(in srgb, var(--c) 60%, black) 100%);
-  box-shadow:
-    0 6px 14px -3px color-mix(in srgb, var(--c) 70%, transparent),
-    0 0 18px color-mix(in srgb, var(--c) 45%, transparent);
+.mobile-nav-panel {
+  transform-origin: top right;
+  animation: menu-in 0.22s var(--ease-out-soft);
 }
-/* Glass app-icon tile */
-.glass-tile {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 28%;
-  color: var(--c);
-  background:
-    linear-gradient(160deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.55) 55%, color-mix(in srgb, var(--c) 16%, white));
-  border: 1px solid rgba(255, 255, 255, 0.95);
-  box-shadow:
-    0 18px 34px -12px color-mix(in srgb, var(--c) 55%, transparent),
-    0 4px 10px -4px rgba(15, 15, 20, 0.15),
-    inset 0 1px 0 #fff,
-    inset 0 -4px 8px color-mix(in srgb, var(--c) 12%, transparent);
+.mobile-nav summary path {
+  transform-box: view-box;
+  transform-origin: center;
+  transition: transform 0.25s var(--ease-out-soft), opacity 0.15s ease;
 }
-
-/* Animated brand logo in section backgrounds */
-@keyframes logo-watermark {
-  0%, 100% { transform: translate(-50%, -50%) rotate(-8deg) scale(1); }
-  50% { transform: translate(-50%, calc(-50% - 26px)) rotate(8deg) scale(1.06); }
-}
-@keyframes logo-tile {
-  0%, 100% { transform: translateY(0) rotate(-6deg); }
-  25% { transform: translateY(-16px) rotate(4deg); }
-  50% { transform: translateY(-6px) rotate(0deg) scale(1.06); }
-  60% { transform: translateY(-6px) rotateY(180deg) scale(1.06); }
-  70% { transform: translateY(-6px) rotateY(360deg) scale(1.06); }
-  85% { transform: translateY(-14px) rotate(6deg); }
-}
-.anim-logo-watermark {
-  opacity: 0.07;
-  animation: logo-watermark 14s ease-in-out infinite;
-  will-change: transform;
-}
-.bg-deep .anim-logo-watermark { opacity: 0.1; }
-.anim-logo-tile {
-  animation: logo-tile 9s ease-in-out infinite;
-  will-change: transform;
-}
-@media (prefers-reduced-motion: reduce) {
-  .anim-logo-watermark, .anim-logo-tile { animation: none; }
-}
-
-/* ---------- Mobile: lighter backgrounds + side-slide card arrival ---------- */
-@media (max-width: 767px) {
-  /* Fewer, cheaper animated layers so touch scrolling stays smooth */
-  .anim-square:nth-child(n + 5),
-  .anim-blob-b,
-  .anim-shimmer,
-  .card-fx::before,
-  .card-fx::after {
-    display: none;
-  }
-  .anim-grid,
-  .card-fx > .card-glow,
-  .bg-tint::before,
-  .bg-colorful::before,
-  .bg-colorful-alt::before,
-  .bg-deep.anim-deep::before {
-    animation: none;
-  }
-  .anim-square,
-  .anim-blob,
-  .anim-logo-watermark,
-  .bg-tint::before,
-  .bg-colorful::before,
-  .bg-colorful-alt::before,
-  .bg-deep.anim-deep::before {
-    will-change: auto;
-  }
-  /* Static on phones: glows, watermark, rings, circuits, icon bob */
-  .anim-blob,
-  .anim-logo-watermark,
-  .anim-spin-slow,
-  .anim-spin-rev,
-  .anim-dash,
-  .anim-pulse-dot,
-  .card-fx .card-icon {
-    animation: none !important;
-  }
-  .anim-logo-watermark {
-    transform: translate(-50%, -50%) rotate(-6deg);
-  }
-  .anim-square:nth-child(n + 4) {
-    display: none;
-  }
-}
-@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
-  /* Cards slide in alternately from left and right */
-  [data-reveal]:has(> .card-fx):nth-child(odd) {
-    transform: translateX(-36px);
-  }
-  [data-reveal]:has(> .card-fx):nth-child(even) {
-    transform: translateX(36px);
-  }
-  [data-reveal][data-shown]:has(> .card-fx) {
-    transform: none;
-  }
-  [data-reveal] {
-    transition-duration: 0.55s;
-    transition-delay: 0ms;
-  }
-}
+.mobile-nav[open] summary path:nth-child(1) { transform: translateY(5px) rotate(45deg); }
+.mobile-nav[open] summary path:nth-child(2) { opacity: 0; }
+.mobile-nav[open] summary path:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
 
 /* ---------- Client logo marquee ---------- */
 @keyframes clients-scroll {
@@ -616,27 +205,28 @@ details.mobile-nav > summary::-webkit-details-marker {
   overflow: hidden;
   mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
 }
-.clients-track {
-  animation: clients-scroll 32s linear infinite;
+.clients-track { animation: clients-scroll 36s linear infinite; }
+@media (hover: hover) {
+  .clients-marquee:hover .clients-track { animation-play-state: paused; }
 }
-.clients-marquee:hover .clients-track {
-  animation-play-state: paused;
+
+/* ---------- Phones: cards arrive alternately from each side ---------- */
+@media (max-width: 767px) {
+  [data-reveal]:not([data-shown]):has(> .card-fx):nth-child(odd) { transform: translateX(-32px); }
+  [data-reveal]:not([data-shown]):has(> .card-fx):nth-child(even) { transform: translateX(32px); }
 }
-.client-tile {
-  box-shadow:
-    0 12px 28px -14px color-mix(in srgb, var(--brand-purple) 45%, transparent),
-    0 2px 6px -2px rgba(15, 15, 20, 0.08);
-  transition:
-    translate 0.3s ease,
-    box-shadow 0.3s ease;
-}
-.client-tile:hover {
-  translate: 0 -6px;
-  box-shadow:
-    0 22px 40px -16px color-mix(in srgb, var(--brand-purple) 60%, transparent),
-    0 0 0 3px color-mix(in srgb, var(--brand-red) 18%, transparent);
-}
+
+/* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none !important;
+    transition: none;
+  }
+  .anim-glow, .anim-spin-slow, .anim-dash, .anim-pulse-dot, .mobile-nav-panel, .animate-fade-up, .animate-ping {
+    animation: none;
+  }
+  .card-fx, .card-fx::before, .card-fx .card-icon { transition: none; }
   .clients-track { animation: none; flex-wrap: wrap; justify-content: center; width: auto; }
   .clients-dup { display: none; }
   .clients-marquee { mask-image: none; }

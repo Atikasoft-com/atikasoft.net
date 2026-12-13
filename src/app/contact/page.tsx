@@ -2,11 +2,10 @@ import type { Metadata } from "next";
 import { seo } from "@/lib/seo";
 import { Mail, MapPin, MessageCircle, Phone, type LucideIcon } from "lucide-react";
 import { Reveal } from "@/components/reveal";
-import { PageHero, card, CardGlow } from "@/components/sections/ui";
+import { PageHero, card } from "@/components/sections/ui";
 import { SocialIcons } from "@/components/social-icons";
 import { accentAt } from "@/lib/content";
 import { site, socialLinks } from "@/lib/site";
-import { SectionBg } from "@/components/section-bg";
 
 export const metadata: Metadata = seo.contact;
 
@@ -27,8 +26,7 @@ export default function ContactPage() {
         title="Let's build something great"
         text="Tell us about your web application, mobile app or the software you need. We'll reply with a clear plan and estimate."
       />
-      <section className="bg-colorful relative isolate overflow-hidden py-24">
-        <SectionBg variant={["blobs", "squares", "tech"]} strength={1.5} />
+      <section className="section-white py-16 md:py-24">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_1.2fr]">
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-1">
             {methods.map((m, i) => {
@@ -36,8 +34,7 @@ export default function ContactPage() {
               const Icon = m.icon;
               const body = (
                 <>
-                  <CardGlow color={["--brand-red", "--brand-purple", "--brand-green"][i % 3]} />
-                  <div className={`card-icon flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${a.bg} ${a.text} transition-transform duration-300 group-hover:scale-110`}>
+                  <div className={`card-icon flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${a.bg} ${a.text}`}>
                     <Icon className="h-5 w-5" strokeWidth={1.8} />
                   </div>
                   <div className="min-w-0">
@@ -52,12 +49,12 @@ export default function ContactPage() {
                     <a
                       href={m.href}
                       {...(m.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                      className={`${card} ${a.hoverBorder} flex items-center gap-4 p-5`}
+                      className={`${card} flex items-center gap-4 p-5`}
                     >
                       {body}
                     </a>
                   ) : (
-                    <div className={`${card} ${a.hoverBorder} flex items-center gap-4 p-5`}>{body}</div>
+                    <div className={`${card} flex items-center gap-4 p-5`}>{body}</div>
                   )}
                 </Reveal>
               );
@@ -71,7 +68,7 @@ export default function ContactPage() {
           </div>
 
           <Reveal delay={150}>
-            <div className="h-full min-h-[380px] overflow-hidden rounded-3xl border border-line bg-surface">
+            <div className="h-full min-h-[380px] overflow-hidden rounded-xl border border-line bg-surface">
               <iframe
                 title={`Map of ${site.address}`}
                 src={mapSrc}

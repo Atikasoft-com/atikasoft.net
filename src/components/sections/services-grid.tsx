@@ -1,7 +1,7 @@
 import { Check } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { accentAt, services } from "@/lib/content";
-import { card, CardGlow } from "./ui";
+import { card } from "./ui";
 
 export function ServicesGrid({ limit, detailed = false }: { limit?: number; detailed?: boolean }) {
   const items = services.slice(0, limit);
@@ -12,10 +12,9 @@ export function ServicesGrid({ limit, detailed = false }: { limit?: number; deta
         const Icon = s.icon;
         return (
           <Reveal key={s.title} delay={(i % 3) * 100}>
-            <article className={`${card} ${a.hoverBorder} p-6 sm:p-8`}>
-              <CardGlow color={["--brand-red", "--brand-purple", "--brand-green"][i % 3]} />
+            <article className={`${card} p-6 sm:p-8`}>
               <div
-                className={`card-icon flex h-12 w-12 items-center justify-center rounded-2xl ${a.bg} ${a.text} transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6`}
+                className={`card-icon flex h-12 w-12 items-center justify-center rounded-2xl ${a.bg} ${a.text}`}
               >
                 <Icon className="h-6 w-6" strokeWidth={1.8} />
               </div>

@@ -4,7 +4,6 @@ import "./globals.css";
 import { siteUrl } from "@/lib/seo";
 import { Header } from "@/components/header";
 import { Topbar } from "@/components/topbar";
-import { CardFx } from "@/components/card-fx";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { Footer } from "@/components/footer";
 
@@ -59,7 +58,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
-        <CardFx />
         <SmoothScroll />
       </body>
     </html>
