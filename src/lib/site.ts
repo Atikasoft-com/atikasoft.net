@@ -1,6 +1,5 @@
 export const site = {
   name: "Atika Soft",
-  phone: "01764967708",
   phoneIntl: "+8801764967708",
   phoneDisplay: "+880 1764-967708",
   email: "azomsarkar217@gmail.com",

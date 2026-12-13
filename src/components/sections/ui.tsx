@@ -24,7 +24,7 @@ export function SectionHeading({ eyebrow, title, text }: { eyebrow: string; titl
     <Reveal className="mx-auto max-w-3xl text-center">
       <p className="text-xl font-semibold text-brand-red md:text-2xl">{eyebrow}</p>
       <h2 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl md:text-[2.75rem] md:leading-[1.15]">{title}</h2>
-      {text && <p className="mt-3 text-lg text-muted md:text-xl">{text}</p>}
+      {text && <p className="mt-3 text-lg text-balance text-muted md:text-xl">{text}</p>}
     </Reveal>
   );
 }

@@ -23,7 +23,7 @@ export function Cta({ showContactLink = true }: { showContactLink?: boolean }) {
                 className="group inline-flex items-center gap-3 btn-primary rounded-lg px-6 py-3.5 text-lg font-semibold"
               >
                 <Phone className="h-5 w-5 transition-transform duration-300 group-hover:rotate-12" />
-                {site.phone}
+                {site.phoneIntl}
               </a>
               {showContactLink && (
                 <Link

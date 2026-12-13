@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Phone } from "lucide-react";
 import { navLinks, site } from "@/lib/site";
 
 export function SiteNav() {
@@ -35,9 +36,13 @@ export function SiteNav() {
 
       <a
         href={`tel:${site.phoneIntl}`}
-        className="btn-primary hidden rounded-lg px-4 py-2 text-sm font-medium whitespace-nowrap lg:inline-flex"
+        aria-label={`Call ${site.phoneDisplay}`}
+        title={`Call ${site.phoneDisplay}`}
+        className="btn-primary group mr-2 ml-auto flex h-11 min-w-11 items-center justify-center gap-2 rounded-lg text-sm font-semibold whitespace-nowrap sm:px-4 md:mx-0 md:px-0 lg:px-4"
       >
-        Call {site.phone}
+        <Phone className="h-5 w-5 transition-transform duration-300 group-hover:rotate-12" />
+        {/* Number is dropped where the bar has no room: phones (it is in the topbar) and tablets */}
+        <span className="hidden sm:inline md:hidden lg:inline">{site.phoneIntl}</span>
       </a>
 
       {/* key={pathname} remounts the menu so it closes after navigating */}
@@ -69,7 +74,7 @@ export function SiteNav() {
             href={`tel:${site.phoneIntl}`}
             className="btn-primary mt-1 block rounded-lg px-3 py-3 text-center text-sm font-medium"
           >
-            Call {site.phone}
+            Call {site.phoneIntl}
           </a>
         </div>
       </details>
