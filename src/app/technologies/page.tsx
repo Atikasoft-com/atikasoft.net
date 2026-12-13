@@ -15,7 +15,7 @@ export default function TechnologiesPage() {
         title="Modern, proven tools"
         text="We choose reliable technologies that keep your product fast, secure and easy to maintain for years."
       />
-      <section className="section-white py-16 md:py-24">
+      <section className="section-white py-10 md:py-14">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <TechGroups />
         </div>

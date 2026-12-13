@@ -35,7 +35,7 @@ export function SiteNav() {
 
       <a
         href={`tel:${site.phoneIntl}`}
-        className="btn-primary hidden rounded-lg px-4 py-2 text-sm font-medium md:inline-flex"
+        className="btn-primary hidden rounded-lg px-4 py-2 text-sm font-medium whitespace-nowrap lg:inline-flex"
       >
         Call {site.phone}
       </a>

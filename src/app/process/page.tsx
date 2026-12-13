@@ -15,7 +15,7 @@ export default function ProcessPage() {
         title="A clear, simple process"
         text="Four steps from idea to launch — with full visibility, regular demos and support after go-live."
       />
-      <section className="section-white py-16 md:py-24">
+      <section className="section-white py-10 md:py-14">
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
           <ProcessSteps detailed />
         </div>

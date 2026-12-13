@@ -36,18 +36,24 @@ export function ProcessSteps({ detailed = false }: { detailed?: boolean }) {
   }
 
   return (
-    <ol className="grid gap-10 md:grid-cols-4 md:gap-6">
-      {steps.map((s, i) => (
-        <Reveal as="li" key={s.n} delay={i * 120} className="group">
-          <div className="flex items-center gap-3">
-            <span className={`h-2.5 w-2.5 rounded-full ${accentAt(i).dot} transition-transform duration-300 group-hover:scale-150`} />
-            <span className="font-mono text-sm text-muted">{s.n}</span>
-            <span className="hidden h-px flex-1 bg-line md:block" />
-          </div>
-          <h3 className="mt-4 text-lg font-semibold">{s.title}</h3>
-          <p className="mt-2 text-sm leading-6 text-muted">{s.text}</p>
-        </Reveal>
-      ))}
+    <ol className="grid md:grid-cols-4">
+      {steps.map((s, i) => {
+        const a = accentAt(i);
+        const last = i === steps.length - 1;
+        return (
+          <Reveal as="li" key={s.n} delay={i * 100} className="relative flex gap-5 pb-8 last:pb-0 md:block md:pr-6 md:pb-0">
+            {/* Connector to the next step: draws downwards on phones, across on desktop */}
+            {!last && <span className={`step-line ${a.dot}`} style={{ transitionDelay: `${250 + i * 150}ms` }} aria-hidden />}
+            <span className={`relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full font-mono text-sm font-semibold text-white ${a.dot}`}>
+              {s.n}
+            </span>
+            <div>
+              <h3 className="text-lg font-semibold md:mt-5">{s.title}</h3>
+              <p className="mt-2 text-sm leading-6 text-muted">{s.text}</p>
+            </div>
+          </Reveal>
+        );
+      })}
     </ol>
   );
 }

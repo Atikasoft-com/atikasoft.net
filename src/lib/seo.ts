@@ -48,7 +48,7 @@ export const seo = {
   technologies: pageMeta({
     title: "Atika Soft | Full-Stack Web & Enterprise Software Solutions",
     description:
-      "Atika Soft builds with React, Next.js, Laravel, Inertia.js, Alpine.js, Tailwind CSS, MySQL and Flutter for fast, secure, scalable software.",
+      "Atika Soft builds with React, Next.js, Laravel, PHP, CodeIgniter, Rust, MySQL, Flutter and Kotlin for fast, secure, scalable software.",
     path: "/technologies",
   }),
   process: pageMeta({

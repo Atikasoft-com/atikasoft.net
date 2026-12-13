@@ -17,12 +17,16 @@ import {
 } from "lucide-react";
 import {
   siAlpinedotjs,
+  siCodeigniter,
   siFlutter,
   siInertia,
+  siKotlin,
   siLaravel,
   siMysql,
   siNextdotjs,
+  siPhp,
   siReact,
+  siRust,
   siTailwindcss,
   type SimpleIcon,
 } from "simple-icons";
@@ -141,8 +145,12 @@ export const technologies: Technology[] = [
   { name: "Alpine.js", icon: siAlpinedotjs, group: "Frontend", text: "Lightweight interactivity for fast, simple pages." },
   { name: "Tailwind CSS", icon: siTailwindcss, group: "Frontend", text: "Clean, consistent and fully responsive designs." },
   { name: "Laravel", icon: siLaravel, group: "Backend", text: "Secure, robust backends, APIs and business logic." },
+  { name: "PHP", icon: siPhp, group: "Backend", text: "Dependable server-side code that runs on almost any hosting." },
+  { name: "CodeIgniter", icon: siCodeigniter, group: "Backend", text: "Lightweight PHP framework for fast, compact web applications." },
+  { name: "Rust", icon: siRust, group: "Backend", text: "High-speed, memory-safe services for demanding workloads." },
   { name: "MySQL", icon: siMysql, group: "Backend", text: "Reliable relational database for your business data." },
   { name: "Flutter", icon: siFlutter, group: "Mobile", text: "Beautiful iOS and Android apps from a single codebase." },
+  { name: "Kotlin", icon: siKotlin, group: "Mobile", text: "Native Android apps with smooth, reliable performance." },
 ];
 
 export const steps = [

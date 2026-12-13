@@ -14,7 +14,7 @@ export default function SoftwarePage() {
         title="Ready-made software for your business"
         text="Proven solutions you can start using quickly — and customize to fit exactly how your business works."
       />
-      <section className="section-white py-16 md:py-24">
+      <section className="section-white py-10 md:py-14">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SoftwareGrid detailed />
         </div>

@@ -15,15 +15,15 @@ export default function ServicesPage() {
         title="Everything you need to build and grow"
         text="From the first idea to launch and beyond — one team for design, development, deployment and support."
       />
-      <section className="section-white py-16 md:py-24">
+      <section className="section-white py-10 md:py-14">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <ServicesGrid detailed />
         </div>
       </section>
-      <section className="section-soft border-t border-line py-16 md:py-24">
+      <section className="section-soft border-t border-line py-10 md:py-14">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHeading eyebrow="How we work" title="A clear, simple process" />
-          <div className="mt-14">
+          <div className="mt-7 md:mt-9">
             <ProcessSteps />
           </div>
           <ViewAll href="/process">See our process in detail</ViewAll>

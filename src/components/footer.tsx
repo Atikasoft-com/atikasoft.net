@@ -9,7 +9,7 @@ export function Footer() {
   return (
     <footer className="bg-deep relative isolate overflow-hidden text-white">
       <div className="brand-gradient h-0.5 w-full" aria-hidden />
-      <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 py-16 md:grid-cols-[1.4fr_1fr_1.2fr]">
+      <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 py-12 md:grid-cols-[1.4fr_1fr_1.2fr]">
         <div>
           <Link href="/" className="group inline-flex items-center gap-4">
             <Image

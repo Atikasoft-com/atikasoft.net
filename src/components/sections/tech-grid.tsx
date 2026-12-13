@@ -35,13 +35,13 @@ export function TechGrid() {
 export function TechGroups() {
   const groups = ["Frontend", "Backend", "Mobile"] as const;
   return (
-    <div className="space-y-16">
+    <div className="space-y-10">
       {groups.map((g) => (
         <div key={g}>
           <Reveal>
             <h2 className="text-sm font-semibold text-muted">{g}</h2>
           </Reveal>
-          <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {technologies
               .filter((t) => t.group === g)
               .map((t, i) => (

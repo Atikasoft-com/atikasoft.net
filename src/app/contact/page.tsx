@@ -26,7 +26,7 @@ export default function ContactPage() {
         title="Let's build something great"
         text="Tell us about your web application, mobile app or the software you need. We'll reply with a clear plan and estimate."
       />
-      <section className="section-white py-16 md:py-24">
+      <section className="section-white py-10 md:py-14">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_1.2fr]">
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-1">
             {methods.map((m, i) => {
