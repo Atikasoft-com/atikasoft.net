@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { seo } from "@/lib/seo";
-import { Mail, MapPin, MessageCircle, Phone, type LucideIcon } from "lucide-react";
+import { Building2, Mail, MapPin, MessageCircle, Phone, type LucideIcon } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { PageHero, card } from "@/components/sections/ui";
 import { SocialIcons } from "@/components/social-icons";
 import { accentAt } from "@/lib/content";
 import { site, socialLinks } from "@/lib/site";
+import { PageFlow } from "@/components/page-flow";
 
 export const metadata: Metadata = seo.contact;
 
@@ -13,22 +14,23 @@ const methods: { label: string; value: string; href?: string; icon: LucideIcon; 
   { label: "Call us", value: site.phoneDisplay, href: `tel:${site.phoneIntl}`, icon: Phone },
   { label: "WhatsApp", value: site.phoneDisplay, href: socialLinks.whatsapp, icon: MessageCircle, external: true },
   { label: "Email", value: site.email, href: `mailto:${site.email}`, icon: Mail },
-  { label: "Address", value: site.address, icon: MapPin },
+  { label: "Head office", value: site.headOffice, icon: Building2 },
+  { label: "Rangpur office", value: site.address, icon: MapPin },
 ];
 
 const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(`${site.address}, Bangladesh`)}&output=embed`;
 
 export default function ContactPage() {
   return (
-    <>
+    <PageFlow>
       <PageHero
         eyebrow="Contact"
         title="Let's build something great"
         text="Tell us about your web application, mobile app or the software you need. We'll reply with a clear plan and estimate."
       />
       <section className="section-white py-10 md:py-14">
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_1.2fr]">
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-1">
+        <div className="mx-auto grid max-w-6xl 2xl:max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_1.2fr]">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-1">
             {methods.map((m, i) => {
               const a = accentAt(i);
               const Icon = m.icon;
@@ -80,6 +82,6 @@ export default function ContactPage() {
           </Reveal>
         </div>
       </section>
-    </>
+    </PageFlow>
   );
 }

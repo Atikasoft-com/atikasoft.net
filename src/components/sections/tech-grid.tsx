@@ -1,5 +1,5 @@
 import { Reveal } from "@/components/reveal";
-import { technologies, type Technology } from "@/lib/content";
+import { techGroups, technologies, type Technology } from "@/lib/content";
 import { card } from "./ui";
 
 function TechIcon({ t, className }: { t: Technology; className: string }) {
@@ -16,7 +16,7 @@ const brandVar = (t: Technology) => ({ "--brand": `#${t.icon.hex}` }) as React.C
 export function TechGrid() {
   return (
     <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-5">
-      {technologies.map((t, i) => (
+      {technologies.filter((t) => t.featured).map((t, i) => (
         <Reveal as="li" key={t.name} delay={(i % 4) * 80}>
           <div style={brandVar(t)} className={`${card} flex flex-col items-center justify-center gap-4 px-4 py-8`}>
             <TechIcon
@@ -33,10 +33,9 @@ export function TechGrid() {
 
 /** Grouped grid with descriptions (technologies page). */
 export function TechGroups() {
-  const groups = ["Frontend", "Backend", "Mobile"] as const;
   return (
     <div className="space-y-10">
-      {groups.map((g) => (
+      {techGroups.map((g) => (
         <div key={g}>
           <Reveal>
             <h2 className="text-sm font-semibold text-muted">{g}</h2>

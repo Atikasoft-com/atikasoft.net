@@ -9,7 +9,7 @@ export function WhyUs() {
   return (
     <section className="section-soft border-t border-line py-10 md:py-14">
       <SectionBg variant={["orbit"]} />
-      <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2">
+      <div className="mx-auto grid max-w-6xl 2xl:max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2">
         <Reveal>
           <p className="text-xl font-semibold text-brand-red md:text-2xl">Why Atika Soft</p>
           <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl md:text-[2.75rem] md:leading-[1.15]">

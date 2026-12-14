@@ -4,12 +4,13 @@ import { PageHero } from "@/components/sections/ui";
 import { ProcessSteps } from "@/components/sections/process-steps";
 import { WhyUs } from "@/components/sections/why-us";
 import { Cta } from "@/components/sections/cta";
+import { PageFlow } from "@/components/page-flow";
 
 export const metadata: Metadata = seo.process;
 
 export default function ProcessPage() {
   return (
-    <>
+    <PageFlow>
       <PageHero
         eyebrow="How we work"
         title="A clear, simple process"
@@ -22,6 +23,6 @@ export default function ProcessPage() {
       </section>
       <WhyUs />
       <Cta />
-    </>
+    </PageFlow>
   );
 }

@@ -147,7 +147,7 @@ export function HeroSlider({ children }: { children: ReactNode }) {
       />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-2/5 bg-gradient-to-t from-black/75 to-transparent" aria-hidden />
 
-      <div className="mx-auto flex w-full max-w-6xl flex-1 items-center px-4 py-8 sm:px-6">
+      <div className="mx-auto flex w-full max-w-6xl 2xl:max-w-7xl flex-1 items-center px-4 py-8 sm:px-6">
         <div className="w-full max-w-xl">
           <div className="grid items-end">
             {/* Invisible copies reserve the tallest slide's height so the buttons stay put */}
@@ -174,7 +174,7 @@ export function HeroSlider({ children }: { children: ReactNode }) {
 
       {/* Current slide + controls. Hovering here pauses autoplay.
           The right padding keeps them clear of the fixed WhatsApp button. */}
-      <div className="group/controls mx-auto flex w-full max-w-6xl items-center gap-6 pb-6 pl-4 pr-[5.5rem] sm:pl-6 sm:pr-24 md:pb-9 min-[1360px]:pr-6">
+      <div className="group/controls mx-auto flex w-full max-w-6xl 2xl:max-w-7xl items-center gap-6 pb-6 pl-4 pr-[5.5rem] sm:pl-6 sm:pr-24 md:pb-9 min-[85rem]:pr-6">
         <div className="min-w-0 flex-1">
           <div className="flex max-w-xl gap-2">
             {slides.map((s, i) => (

@@ -18,7 +18,7 @@ function LogoTile({ c, dup = false }: { c: Client; dup?: boolean }) {
           height={c.height}
           sizes="200px"
           loading="eager"
-          className="h-auto max-h-16 w-auto max-w-full object-contain transition-transform duration-300 group-hover:scale-105 sm:max-h-[72px]"
+          className="h-auto max-h-16 w-auto max-w-full object-contain transition-transform duration-300 group-hover:scale-105 sm:max-h-[4.5rem]"
         />
       </div>
     </li>

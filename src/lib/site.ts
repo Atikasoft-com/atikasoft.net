@@ -3,6 +3,8 @@ export const site = {
   phoneIntl: "+8801764967708",
   phoneDisplay: "+880 1764-967708",
   email: "azomsarkar217@gmail.com",
+  headOffice: "House-382/B, Lift-5, Flat-B4, 60 Feet, Barek Mullah, Monipur, Mirpur-2, Dhaka-1216, Bangladesh",
+  headOfficeShort: "Mirpur-2, Dhaka",
   address: "Pawtana Hat, Pirgacha, Rangpur",
 };
 

@@ -15,14 +15,14 @@ const items = [
 const variants = {
   light:
     "h-10 w-10 border border-line text-muted hover:border-[var(--brand)] hover:bg-[var(--brand)] hover:text-white hover:shadow-lg",
-  dark: "h-10 w-10 border border-white/15 bg-white/5 text-white/80 hover:border-[var(--brand)] hover:bg-[var(--brand)] hover:text-white hover:shadow-lg",
-  topbar: "h-6 w-6 text-white/90 hover:bg-white hover:text-[var(--brand)]",
+  dark: "h-11 w-11 md:h-10 md:w-10 border border-white/15 bg-white/5 text-white/80 hover:border-[var(--brand)] hover:bg-[var(--brand)] hover:text-white hover:shadow-lg",
+  topbar: "h-8 w-8 sm:h-7 sm:w-7 text-white/90 hover:bg-white hover:text-[var(--brand)]",
 };
 
 export function SocialIcons({ variant = "light" }: { variant?: keyof typeof variants }) {
-  const size = variant === "topbar" ? 12 : 16;
+  const size = variant === "topbar" ? "0.8125rem" : "1rem";
   return (
-    <ul className={`flex items-center ${variant === "topbar" ? "gap-1" : "gap-2"}`}>
+    <ul className={`flex items-center ${variant === "topbar" ? "-mr-2 gap-0.5" : "gap-2"}`}>
       {items.map((s) => (
         <li key={s.label}>
           <a
@@ -33,7 +33,7 @@ export function SocialIcons({ variant = "light" }: { variant?: keyof typeof vari
             style={{ "--brand": `#${s.hex}` } as React.CSSProperties}
             className={`flex items-center justify-center rounded-full transition-all duration-300 hover:-translate-y-0.5 ${variants[variant]}`}
           >
-            <svg viewBox="0 0 24 24" width={size} height={size} fill="currentColor" aria-hidden>
+            <svg viewBox="0 0 24 24" style={{ width: size, height: size }} fill="currentColor" aria-hidden>
               <path d={s.path} />
             </svg>
           </a>
