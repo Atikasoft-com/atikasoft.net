@@ -3,28 +3,30 @@
 import Image from "next/image";
 import { Fragment, useRef, useState, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { HeroVideo } from "@/components/hero-video";
 
+// `name` is both the still in /images/hero and the loop in /videos/hero that starts from it.
 const slides = [
   {
-    src: "/images/hero/web-app.jpg",
+    name: "online-store",
     tag: "Software development company",
     title: "We build web\u00a0&\u00a0mobile apps that move your business forward.",
     text: "Custom web applications, mobile apps and business software, made for the way you work.",
   },
   {
-    src: "/images/hero/mobile-app.jpg",
+    name: "shop-app",
     tag: "Mobile apps",
     title: "iOS\u00a0&\u00a0Android apps your customers love.",
     text: "Fast, polished apps connected to your business system.",
   },
   {
-    src: "/images/hero/business-software.jpg",
+    name: "point-of-sale",
     tag: "Business software",
     title: "POS, inventory, ERP\u00a0&\u00a0management systems.",
     text: "Ready-made software you can start using quickly.",
   },
   {
-    src: "/images/hero/team.jpg",
+    name: "site-builder",
     tag: "One team",
     title: "From idea to launch, and beyond.",
     text: "Design, development, deployment and long-term support.",
@@ -76,7 +78,7 @@ const tagClass = "text-sm font-semibold text-white/85";
 const titleClass = "mt-3 text-3xl font-semibold leading-[1.15] tracking-tight text-balance sm:text-4xl lg:text-5xl";
 const textClass = "mt-4 max-w-lg leading-7 text-white/85 sm:text-lg sm:leading-8";
 
-/** Full-screen photo carousel with a typed headline per slide; `children` (the buttons) sits below the text. */
+/** Full-screen carousel of 3D scenes with a typed headline per slide; `children` (the buttons) sits below the text. */
 export function HeroSlider({ children }: { children: ReactNode }) {
   const [index, setIndex] = useState(0);
   const [prev, setPrev] = useState<number | null>(null);
@@ -118,41 +120,42 @@ export function HeroSlider({ children }: { children: ReactNode }) {
         const isPrev = i === prev;
         return (
           <div
-            key={s.src}
+            key={s.name}
             className={`absolute inset-0 ${
               isActive ? `-z-10 ${prev === null ? "" : "motion-safe:animate-slide-in"}` : isPrev ? "-z-20" : "invisible -z-20"
             }`}
             aria-hidden={!isActive}
           >
-            <div className={`slide-zoom h-full w-full ${isActive ? (prev === null ? "is-first is-active" : "is-active") : isPrev ? "is-leaving" : ""}`}>
-              <Image
-                src={s.src}
-                alt={s.title}
-                fill
-                // Photos are 2:1 and cropped to fill, so on narrow screens the height decides the size.
-                sizes="(max-width: 767px) 60vh, (max-aspect-ratio: 2/1) 200vh, 100vw"
-                quality={90}
-                className="object-cover"
-                {...(i === 0 ? { preload: true } : {})}
-              />
-            </div>
+            <Image
+              src={`/images/hero/${s.name}.jpg`}
+              alt={s.title}
+              fill
+              // Images are 2:1 and cropped to fill, so on narrow screens the height decides the size.
+              sizes="(max-width: 767px) 60vh, (max-aspect-ratio: 2/1) 200vh, 100vw"
+              quality={90}
+              // The objects sit right of centre, so that is the part to keep when cropping
+              className="object-cover object-[84%_50%]"
+              {...(i === 0 ? { preload: true } : {})}
+            />
+            {/* The next slide loads ahead so it starts at once */}
+            {(isActive || isPrev || i === (index + 1) % slides.length) && <HeroVideo name={s.name} playing={isActive} />}
           </div>
         );
       })}
 
       {/* Shade behind the text: from the left on wide screens, all over on phones */}
       <div
-        className="pointer-events-none absolute inset-0 -z-10 bg-black/60 md:bg-transparent md:bg-gradient-to-r md:from-black/85 md:via-black/55 md:to-black/10"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[#040a24]/65 md:bg-transparent md:bg-gradient-to-r md:from-[#040a24]/90 md:via-[#040a24]/55 md:via-35% md:to-transparent md:to-55%"
         aria-hidden
       />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-2/5 bg-gradient-to-t from-black/75 to-transparent" aria-hidden />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-2/5 bg-gradient-to-t from-[#040a24]/80 to-transparent" aria-hidden />
 
       <div className="mx-auto flex w-full max-w-6xl 2xl:max-w-7xl flex-1 items-center px-4 py-8 sm:px-6">
         <div className="w-full max-w-xl">
           <div className="grid items-end">
             {/* Invisible copies reserve the tallest slide's height so the buttons stay put */}
             {slides.map((s) => (
-              <div key={s.src} className="invisible [grid-area:1/1]" aria-hidden>
+              <div key={s.name} className="invisible [grid-area:1/1]" aria-hidden>
                 <p className={tagClass}>{s.tag}</p>
                 <p className={titleClass}>{s.title}</p>
                 <p className={textClass}>{s.text}</p>
@@ -179,7 +182,7 @@ export function HeroSlider({ children }: { children: ReactNode }) {
           <div className="flex max-w-xl gap-2">
             {slides.map((s, i) => (
               <button
-                key={s.src}
+                key={s.name}
                 type="button"
                 onClick={() => goTo(i)}
                 aria-label={`Show slide ${i + 1}: ${s.tag}`}

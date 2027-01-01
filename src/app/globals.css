@@ -134,26 +134,6 @@ h1, h2, h3 {
   animation: word-rise 0.7s var(--ease-out-soft) both;
 }
 
-@keyframes first-zoom {
-  from { transform: scale(1); }
-}
-/* Hero photos zoom in while showing, then push further in as the next slide
-   fades over them. Transitions continue from the current scale, so changing
-   slides by hand mid-zoom never jumps. */
-.slide-zoom { position: relative; }
-@media (prefers-reduced-motion: no-preference) {
-  .slide-zoom.is-active {
-    transform: scale(1.15);
-    transition: transform 8.5s linear;
-  }
-  /* The first slide is already active on load, so nothing triggers a transition */
-  .slide-zoom.is-first { animation: first-zoom 8.5s linear; }
-  .slide-zoom.is-leaving {
-    transform: scale(1.35);
-    transition: transform 1s ease-in;
-  }
-}
-
 /* Typed hero text: each character appears in its turn, carrying the caret.
    Letter and caret share one animation so they can't drift apart on a busy
    page; step-end holds each keyframe until the next. */

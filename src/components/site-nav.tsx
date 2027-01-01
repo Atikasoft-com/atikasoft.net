@@ -11,7 +11,7 @@ export function SiteNav() {
 
   return (
     <>
-      <nav className="hidden items-center gap-7 md:flex" aria-label="Main">
+      <nav className="hidden items-center gap-5 md:flex lg:gap-7" aria-label="Main">
         {navLinks.map((l) => {
           const active = isActive(l.href);
           return (
