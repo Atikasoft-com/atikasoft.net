@@ -26,6 +26,18 @@ const slides = [
     text: "Ready-made software you can start using quickly.",
   },
   {
+    name: "tech-stack",
+    tag: "Technologies",
+    title: "Modern, proven tools behind every build.",
+    text: "Fast, reliable software built with React, Laravel, Flutter and more.",
+  },
+  {
+    name: "cloud-server",
+    tag: "Cloud\u00a0&\u00a0deployment",
+    title: "Secure hosting that grows with you.",
+    text: "Server setup, SSL, automated backups and monitoring, all handled for you.",
+  },
+  {
     name: "site-builder",
     tag: "One team",
     title: "From idea to launch, and beyond.",
